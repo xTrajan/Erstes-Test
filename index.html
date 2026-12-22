@@ -36,6 +36,8 @@ main{max-width:1180px;margin:0 auto;padding:1.3rem 1rem 3rem;display:grid;grid-t
 .mine label{font-size:.92rem}.mine output{font-weight:800;color:var(--gold)}.mine small{color:var(--mut)}
 .mine input{width:100%;accent-color:var(--gold)}.note{color:#8f9bd0;font-size:.83rem}
 footer{text-align:center;color:#8f9bd0;padding:0 1rem 2.6rem;font-size:.9rem;max-width:840px;margin:0 auto}
+.stickyavg{position:sticky;top:.6rem;z-index:5;width:fit-content;margin:0 auto;background:#10162cee;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.1rem;font-weight:700;backdrop-filter:blur(8px)}
+.stickyavg b{color:var(--gold)}
 </style></head><body>
 <header><div class="cup">🏆</div><h1>Marcels Platin-Trophäen</h1>
 <p class="sub">PSN: <strong>xRealMarcel</strong> · 40 Spiele mit Platin-Trophäe</p>
@@ -43,7 +45,7 @@ footer{text-align:center;color:#8f9bd0;padding:0 1rem 2.6rem;font-size:.9rem;max
 <div class="stat"><strong>40</strong><span>Platin</span></div><div class="stat"><strong>2.670</strong><span>Trophäen gesamt</span></div>
 <div class="stat"><strong>Level 316</strong><span>46 % Fortschritt</span></div>
 <div class="stat"><strong>85,9</strong><span>Ø Bewertung / 100</span></div>
-<div class="stat"><strong id="myavg">–</strong><span>Dein Ø (selbst bewertet)</span></div>
+<div class="stat"><strong id="myavg">–</strong><span>Dein Ø · <span id="mycount">0/40 bewertet</span></span></div>
 </div></header>
 <section class="wrap"><h2 class="sec">🏅 Top 10 &amp; Statistiken</h2><div class="panels">
 <div class="panel"><h3>Top 10 nach Bewertung</h3><ol class="top"><li><span class="rank">1</span><img src="https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png" alt="" loading="lazy" onerror="this.remove()"><div><strong>Baldur&#x27;s Gate 3</strong><small>Metacritic 96 · OpenCritic 96 · IGN 10</small></div><b>97,3</b></li><li><span class="rank">2</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900_2x.jpg?t=1790290043" alt="" loading="lazy" onerror="this.remove()"><div><strong>Elden Ring</strong><small>Metacritic 96 · OpenCritic 95 · IGN 10</small></div><b>97,0</b></li><li><span class="rank">3</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/91ac334a2c137d08968ccc0bc474a02579602100/header.jpg?t=1759973532" alt="" loading="lazy" onerror="this.remove()"><div><strong>Hades II</strong><small>Metacritic 94 · OpenCritic 94 · IGN 10</small></div><b>96,0</b></li><li><span class="rank">4</span><img src="https://cdn.mobygames.com/05f8b9f0-ac16-11ed-a12e-02420a000130.webp" alt="" loading="lazy" onerror="this.remove()"><div><strong>God of War Ragnarök</strong><small>Metacritic 94 · OpenCritic 92 · IGN 10</small></div><b>95,3</b></li><li><span class="rank">5</span><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/fe26986a2bd1601004ef0e4e1dfadd02948e3897/library_600x900_2x.jpg?t=1746612330" alt="" loading="lazy" onerror="this.remove()"><div><strong>The Witcher 3: Wild Hunt</strong><small>Metacritic 94 · OpenCritic 93 · IGN 9,3</small></div><b>93,3</b></li><li><span class="rank">6</span><img src="https://www.epicgamersupply.co/d/service-images/game-2025-05-02-1.webp" alt="" loading="lazy" onerror="this.remove()"><div><strong>Astro Bot</strong><small>Metacritic 94 · OpenCritic 94 · IGN 9</small></div><b>92,7</b></li><li><span class="rank">7</span><img src="https://retromagaz.com/uploads/product_boxes/71/17/site_list_2x_f8dbfbcl6_ece0480c.png" alt="" loading="lazy" onerror="this.remove()"><div><strong>Hades</strong><small>Metacritic 93 · OpenCritic 94 · IGN 9</small></div><b>92,3</b></li><li><span class="rank">8</span><img src="https://www.studio.co.uk/images/imgzoom/70/70359269_xxl.jpg" alt="" loading="lazy" onerror="this.remove()"><div><strong>Minecraft: PlayStation 5 Edition</strong><small>Metacritic 89 · OpenCritic 90 · IGN 9,7</small></div><b>92,0</b></li><li><span class="rank">9</span><img src="https://image.api.playstation.com/vulcan/img/rnd/202010/2701/88iRoLoH4Rc1j17I7PwlGoJz.png" alt="" loading="lazy" onerror="this.remove()"><div><strong>Sekiro: Shadows Die Twice</strong><small>Metacritic 90 · OpenCritic 90 · IGN 9,5</small></div><b>91,7</b></li><li><span class="rank">10</span><img src="https://www.mensjournal.com/.image/w_3840,q_auto:good,c_fill,ar_1:1/NDI6MDAwMDAwMDAxMDE3MDY5/expedition-33.jpg?arena_f_auto" alt="" loading="lazy" onerror="this.remove()"><div><strong>Clair Obscur: Expedition 33</strong><small>Metacritic 92 · OpenCritic 92 · IGN 9</small></div><b>91,3</b></li></ol></div>
@@ -52,6 +54,7 @@ footer{text-align:center;color:#8f9bd0;padding:0 1rem 2.6rem;font-size:.9rem;max
 <p><strong>29 von 40</strong> Spielen stehen auf 100 %. In den Platin-Spielen stecken zusammen <strong>1,943</strong> Trophäen.</p>
 <h3>💀 Härteste Platin-Trophäen (Schätzung)</h3><ul class="hard"><li><strong>Nioh 2</strong><span>Schwierigkeit 8/10</span></li><li><strong>Elden Ring Nightreign</strong><span>Schwierigkeit 8/10</span></li><li><strong>The First Berserker: Khazan</strong><span>Schwierigkeit 8/10</span></li><li><strong>Sekiro: Shadows Die Twice</strong><span>Schwierigkeit 8/10</span></li><li><strong>Bloodborne</strong><span>Schwierigkeit 8/10</span></li></ul></div>
 </div></section>
+<div class="stickyavg">⭐ Dein Durchschnitt: <b id="myavg2">–</b> · <span id="mycount2">0/40 bewertet</span></div>
 <div class="controls"><input id="q" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen">
 <select id="sort" aria-label="Sortierung"><option value="avg">Beste Bewertung zuerst</option><option value="name">Name A–Z</option><option value="pct">Fortschritt</option><option value="diff">Schwierigkeit</option></select></div>
 <main id="grid"><article class="card" data-name="baldur&#x27;s gate 3" data-avg="97.3" data-pct="91" data-diff="7">
@@ -618,13 +621,23 @@ footer{text-align:center;color:#8f9bd0;padding:0 1rem 2.6rem;font-size:.9rem;max
 <footer>Bewertungen von Metacritic (bevorzugt PlayStation-Version), OpenCritic (Top Critic Average) und IGN, recherchiert am 22.12.2026. Aggregatwerte können sich durch spätere Reviews noch leicht ändern. Die Schwierigkeit ist eine Schätzung. Deine eigenen Bewertungen werden nur in deinem Browser gespeichert. Klick auf eine Wertung öffnet die Quelle. Erstellt mit Muse.</footer>
 <script>
 const grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
-const KEY='marcel-platin-v1';let mine={};try{mine=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-function save(){localStorage.setItem(KEY,JSON.stringify(mine));updateAvg()}
-function updateAvg(){const v=Object.values(mine).map(x=>x.rating).filter(x=>x>0);document.getElementById('myavg').textContent=v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1).replace('.',','):'–'}
+const KEY='marcel-platin-v1';let mine={};
+try{mine=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){mine={}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}}
+function updateAvg(){
+ const v=[...document.querySelectorAll('.mine input[data-kind="rating"]')].map(i=>parseFloat(i.value)).filter(x=>x>0);
+ const txt=v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1).replace('.',',')+' / 10':'–';
+ document.getElementById('myavg').textContent=txt;document.getElementById('myavg2').textContent=txt;
+ document.getElementById('mycount').textContent=v.length+'/40 bewertet';
+ document.getElementById('mycount2').textContent=v.length+'/40 bewertet';
+}
 document.querySelectorAll('.mine input').forEach(inp=>{
  const game=inp.dataset.game,kind=inp.dataset.kind,out=inp.previousElementSibling.querySelector('output');
- if(mine[game]&&mine[game][kind]!=null){inp.value=mine[game][kind];out.textContent=String(inp.value).replace('.',',')}
- inp.addEventListener('input',()=>{mine[game]=mine[game]||{};mine[game][kind]=parseFloat(inp.value);out.textContent=inp.value>0||kind==='diff'?String(inp.value).replace('.',','):'–';save()});
+ if(mine[game]&&mine[game][kind]!=null){inp.value=mine[game][kind];out.textContent=parseFloat(inp.value)>0||kind==='diff'?String(inp.value).replace('.',','):'–'}
+ const onChange=()=>{mine[game]=mine[game]||{};mine[game][kind]=parseFloat(inp.value);
+  out.textContent=parseFloat(inp.value)>0||kind==='diff'?String(inp.value).replace('.',','):'–';
+  updateAvg();persist();};
+ inp.addEventListener('input',onChange);inp.addEventListener('change',onChange);
 });updateAvg();
 q.addEventListener('input',()=>{const v=q.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(v)?'':'none')});
 sort.addEventListener('change',()=>{const cards=[...grid.children];cards.sort((a,b)=>sort.value==='name'?a.dataset.name.localeCompare(b.dataset.name):sort.value==='pct'?b.dataset.pct-a.dataset.pct:sort.value==='diff'?b.dataset.diff-a.dataset.diff:b.dataset.avg-a.dataset.avg);cards.forEach(c=>grid.appendChild(c))});
