@@ -883,4 +883,11 @@ document.getElementById('import').addEventListener('change',e=>{
  f.text().then(t=>{try{mine=JSON.parse(t);persist();location.reload()}catch(err){alert('Diese Datei konnte nicht gelesen werden.')}});
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
+
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){
+ const w=document.createElement('p');w.className='note';
+ w.style.cssText='text-align:center;padding:.8rem 1rem;margin:1rem auto;max-width:760px;background:#ffd76a22;border:1px solid #ffd76a66;border-radius:14px';
+ w.textContent='⚠️ In dieser Vorschau kann der Browser deine Bewertungen nicht dauerhaft speichern. Nutze unten „Bewertungen sichern“ – oder schick mir deine Bewertungen, dann baue ich sie fest in die Website ein.';
+ document.querySelector('.controls').before(w);
+}
 </script></body></html>
