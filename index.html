@@ -789,7 +789,6 @@ ol.top li,.pod{cursor:pointer}ol.top li:active,.pod:active{transform:scale(.985)
 <section class="panel" id="vs"><h2>⚔️ Du vs. Kritiker</h2><div id="vsbody"><p class="note">Bewerte ein paar Spiele mit den Reglern – hier siehst du dann, wo du strenger oder gnädiger bist als Metacritic, OpenCritic und IGN.</p></div></section>
 <section class="panel" id="timeline"><h2>📅 Deine Platin-Timeline</h2><div id="tlbody"><div class="bar-row"><span>2021</span><div class="bar"><i style="width:6%"></i></div><strong>1x Platin</strong></div><div class="bar-row"><span>2022</span><div class="bar"><i style="width:11%"></i></div><strong>2x Platin</strong></div><div class="bar-row"><span>2024</span><div class="bar"><i style="width:22%"></i></div><strong>4x Platin</strong></div><div class="bar-row"><span>2025</span><div class="bar"><i style="width:100%"></i></div><strong>18x Platin</strong></div><div class="bar-row"><span>2026</span><div class="bar"><i style="width:83%"></i></div><strong>15x Platin</strong></div></div></section>
 <div id="modal" hidden><div class="mbox"><button id="mclose" aria-label="Schließen">✕</button><div id="mbody"></div></div></div>
-<div style="text-align:center;padding:0 1rem 1.6rem"><button id="export" type="button">💾 Bewertungen sichern</button> <label id="importlabel">📂 Sicherung laden<input id="import" type="file" accept="application/json" hidden></label></div>
 <button id="top" type="button" aria-label="Nach oben" hidden>⬆️</button>
 <footer>Bewertungen von Metacritic (bevorzugt PlayStation-Version), OpenCritic (Top Critic Average) und IGN, recherchiert am 22.12.2026. Aggregatwerte können sich durch spätere Reviews noch leicht ändern. Spielzeit laut öffentlichem PSN-Profil (psplaytime.com, Stand 22.12.2026); bei Witcher 3 (113 Std. PS5 + 28 Std. PS4), Ghost of Tsushima (56 Std. PS5 + 25 Std. PS4) und Minecraft (101 Std. PS5 + 69 Std. PS4) ist der PS5-Wert angegeben. Platin-Daten und Seltenheit laut PSNProfiles (Stand 22.12.2026); die Seltenheit ist die offizielle PlayStation-/PSN-Prozentzahl aller Spieler. Die Schwierigkeit ist eine Schätzung. Deine eigenen Bewertungen werden nur in deinem Browser gespeichert. Klick auf eine Wertung öffnet die Quelle. Erstellt mit Muse. <span id="stand"></span></footer>
 <script>
@@ -874,20 +873,6 @@ const topBtn=document.getElementById('top');
 addEventListener('scroll',()=>topBtn.hidden=scrollY<700,{passive:true});
 topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 document.getElementById('stand').textContent='Stand: '+new Date().toLocaleDateString('de-DE')+'.';
-document.getElementById('export').onclick=()=>{
- const blob=new Blob([JSON.stringify(mine,null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meine-platin-bewertungen.json';a.click();URL.revokeObjectURL(a.href);
-};
-document.getElementById('import').addEventListener('change',e=>{
- const f=e.target.files[0];if(!f)return;
- f.text().then(t=>{try{mine=JSON.parse(t);persist();location.reload()}catch(err){alert('Diese Datei konnte nicht gelesen werden.')}});
-});
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
 
-try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){
- const w=document.createElement('p');w.className='note';
- w.style.cssText='text-align:center;padding:.8rem 1rem;margin:1rem auto;max-width:760px;background:#ffd76a22;border:1px solid #ffd76a66;border-radius:14px';
- w.textContent='⚠️ In dieser Vorschau kann der Browser deine Bewertungen nicht dauerhaft speichern. Nutze unten „Bewertungen sichern“ – oder schick mir deine Bewertungen, dann baue ich sie fest in die Website ein.';
- document.querySelector('.controls').before(w);
-}
 </script></body></html>
