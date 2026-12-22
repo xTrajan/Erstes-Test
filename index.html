@@ -138,17 +138,8 @@ body:before{content:"△ ○ ✕ □  △ ○ ✕ □  △ ○ ✕ □  △ ○ 
 .pod.bronze .step{background:linear-gradient(180deg,#f2c49b,#d98d4e)}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
-#viewtoggle{background:#1c2450d9;color:#fff;border:1px solid #ffffff2c;border-radius:999px;padding:.75rem 1.05rem;font-size:1rem;cursor:pointer}
-body.compact main{grid-template-columns:1fr;max-width:760px;gap:.8rem}
-body.compact .card{display:grid;grid-template-columns:110px 1fr}
-body.compact .cover{height:100%;min-height:170px}
-body.compact .body{padding:.8rem .95rem}
-body.compact h3{font-size:1.12rem}
-body.compact .mine{display:none}
-body.compact .scores strong{font-size:1.15rem}
 .cover.shine:after{background:linear-gradient(115deg,transparent 30%,#ffffff55 48%,transparent 62%);background-size:250% 100%;animation:shine 3.6s ease-in-out infinite}
 @keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
-@media(max-width:560px){.pod img{height:140px}.pod.gold img{height:175px}.pod strong{font-size:.9rem}body.compact .card{grid-template-columns:92px 1fr}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.cover.shine:after{animation:none}}
 </style></head><body>
 <header><div class="cup">🏆</div><h1>Marcels Platin-Trophäen</h1>
@@ -171,7 +162,7 @@ body.compact .scores strong{font-size:1.15rem}
 </div></section>
 <div class="stickyavg">⭐ Dein Durchschnitt: <b id="myavg2">–</b> · <span id="mycount2">0/40 bewertet</span></div>
 <div class="controls"><input id="q" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen">
-<select id="sort" aria-label="Sortierung"><option value="avg">Beste Bewertung zuerst</option><option value="name">Name A–Z</option><option value="pct">Fortschritt</option><option value="diff">Schwierigkeit</option><option value="hours">Spielzeit</option><option value="rarity">Seltenheit</option></select><button id="viewtoggle" type="button">☰ Kompakt</button></div>
+<select id="sort" aria-label="Sortierung"><option value="avg">Beste Bewertung zuerst</option><option value="name">Name A–Z</option><option value="pct">Fortschritt</option><option value="diff">Schwierigkeit</option><option value="hours">Spielzeit</option><option value="rarity">Seltenheit</option></select></div>
 <main id="grid"><article class="card" data-name="baldur&#x27;s gate 3" data-avg="97.3" data-pct="91" data-diff="7" data-hours="202" data-rarity="0.8">
 <div class="cover shine" style="--bg:url('https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png')"><img src="https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png" alt="Cover von Baldur&#x27;s Gate 3" loading="lazy" onerror="this.parentElement.classList.add('nocover');this.remove()">
 <span class="badge">#1</span><span class="plat">🏆 Platin · 91 %</span></div>
@@ -842,7 +833,4 @@ document.querySelectorAll('.stat strong').forEach(el=>{
  const step=t=>{if(!start)start=t;const p=Math.min((t-start)/1200,1);el.textContent=Math.round(target*p).toLocaleString('de-DE')+suffix;if(p<1)requestAnimationFrame(step)};
  requestAnimationFrame(step);
 });
-const vt=document.getElementById('viewtoggle');
-try{if(localStorage.getItem('marcel-view')==='compact'){document.body.classList.add('compact');vt.textContent='▦ Groß'}}catch(e){}
-vt.onclick=()=>{const c=document.body.classList.toggle('compact');vt.textContent=c?'▦ Groß':'☰ Kompakt';try{localStorage.setItem('marcel-view',c?'compact':'big')}catch(e){}};
 </script></body></html>
