@@ -120,6 +120,36 @@ ol.top li{background:#ffffff0f}ol.top li:hover{background:#ffffff1a}
 .note,footer{color:#aebcf0}
 .mbox{background:linear-gradient(170deg,#232b5c,#161d42)}
 .sec{background:none;color:#fff;-webkit-text-fill-color:#fff}
+
+/* Podest, Symbole, Animationen, Kompakt, Glanz */
+body:before{content:"△ ○ ✕ □  △ ○ ✕ □  △ ○ ✕ □  △ ○ ✕ □  △ ○ ✕ □  △ ○ ✕ □";position:fixed;inset:auto -2rem 1rem auto;font-size:2.6rem;letter-spacing:1.2rem;color:#ffffff10;pointer-events:none;z-index:0;white-space:nowrap}
+.symbols{text-align:center;color:#ffffff38;letter-spacing:.6rem;font-size:1.05rem;margin:1.6rem 0 0}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:.9rem;max-width:760px;margin:1.2rem auto 0;padding:0 1rem}
+.pod{flex:1;text-align:center;background:linear-gradient(170deg,#ffffff16,#ffffff08);border:1px solid #ffffff26;border-radius:20px 20px 0 0;padding:1rem .6rem 0;box-shadow:0 18px 40px #0008}
+.pod img{width:100%;max-width:150px;height:190px;object-fit:contain;filter:drop-shadow(0 10px 20px #000a)}
+.pod.gold{border-color:#f5d67baa;box-shadow:0 22px 48px #0009,0 0 34px #f5d67b33}
+.pod.gold img{height:230px;max-width:180px}
+.pod.silver{border-color:#d7deeacc}.pod.bronze{border-color:#e0a266aa}
+.pod strong{display:block;margin:.6rem 0 .15rem;font-size:1.02rem;line-height:1.3}
+.pod span{color:#f5d67b;font-weight:800}
+.medal{font-size:1.7rem}
+.step{margin:.8rem -.6rem 0;padding:.55rem;font-size:1.5rem;font-weight:900;color:#141a36;background:linear-gradient(180deg,#e8edf7,#aeb9d6)}
+.pod.gold .step{background:linear-gradient(180deg,#ffe9a8,#f5c542);padding:1rem .55rem}
+.pod.bronze .step{background:linear-gradient(180deg,#f2c49b,#d98d4e)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+#viewtoggle{background:#1c2450d9;color:#fff;border:1px solid #ffffff2c;border-radius:999px;padding:.75rem 1.05rem;font-size:1rem;cursor:pointer}
+body.compact main{grid-template-columns:1fr;max-width:760px;gap:.8rem}
+body.compact .card{display:grid;grid-template-columns:110px 1fr}
+body.compact .cover{height:100%;min-height:170px}
+body.compact .body{padding:.8rem .95rem}
+body.compact h3{font-size:1.12rem}
+body.compact .mine{display:none}
+body.compact .scores strong{font-size:1.15rem}
+.cover.shine:after{background:linear-gradient(115deg,transparent 30%,#ffffff55 48%,transparent 62%);background-size:250% 100%;animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+@media(max-width:560px){.pod img{height:140px}.pod.gold img{height:175px}.pod strong{font-size:.9rem}body.compact .card{grid-template-columns:92px 1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.cover.shine:after{animation:none}}
 </style></head><body>
 <header><div class="cup">🏆</div><h1>Marcels Platin-Trophäen</h1>
 <p class="sub">PSN: <strong>xRealMarcel</strong> · 40 Spiele mit Platin-Trophäe</p>
@@ -131,6 +161,7 @@ ol.top li{background:#ffffff0f}ol.top li:hover{background:#ffffff1a}
 <div class="stat"><strong>85,9</strong><span>Ø Bewertung / 100</span></div>
 <div class="stat"><strong id="myavg">–</strong><span>Dein Ø · <span id="mycount">0/40 bewertet</span></span></div>
 </div></header>
+<section class="wrap"><h2 class="sec">🏆 Deine Top 3</h2><div class="podium"><div class="pod silver"><div class="medal">🥈</div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900_2x.jpg?t=1790290043" alt="Cover von Elden Ring" loading="lazy" onerror="this.remove()"><strong>Elden Ring</strong><span>97,0 / 100</span><div class="step">2</div></div><div class="pod gold"><div class="medal">🥇</div><img src="https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png" alt="Cover von Baldur&#x27;s Gate 3" loading="lazy" onerror="this.remove()"><strong>Baldur&#x27;s Gate 3</strong><span>97,3 / 100</span><div class="step">1</div></div><div class="pod bronze"><div class="medal">🥉</div><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/91ac334a2c137d08968ccc0bc474a02579602100/header.jpg?t=1759973532" alt="Cover von Hades II" loading="lazy" onerror="this.remove()"><strong>Hades II</strong><span>96,0 / 100</span><div class="step">3</div></div></div><div class="symbols">△ &nbsp;○&nbsp; ✕ &nbsp;□</div></section>
 <section class="wrap"><h2 class="sec">🏅 Top 10 &amp; Statistiken</h2><div class="panels">
 <div class="panel"><h3>Top 10 nach Bewertung</h3><ol class="top"><li><span class="rank">1</span><img src="https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png" alt="" loading="lazy" onerror="this.remove()"><div><strong>Baldur&#x27;s Gate 3</strong><small>Metacritic 96 · OpenCritic 96 · IGN 10</small></div><b>97,3</b></li><li><span class="rank">2</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900_2x.jpg?t=1790290043" alt="" loading="lazy" onerror="this.remove()"><div><strong>Elden Ring</strong><small>Metacritic 96 · OpenCritic 95 · IGN 10</small></div><b>97,0</b></li><li><span class="rank">3</span><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/91ac334a2c137d08968ccc0bc474a02579602100/header.jpg?t=1759973532" alt="" loading="lazy" onerror="this.remove()"><div><strong>Hades II</strong><small>Metacritic 94 · OpenCritic 94 · IGN 10</small></div><b>96,0</b></li><li><span class="rank">4</span><img src="https://cdn.mobygames.com/05f8b9f0-ac16-11ed-a12e-02420a000130.webp" alt="" loading="lazy" onerror="this.remove()"><div><strong>God of War Ragnarök</strong><small>Metacritic 94 · OpenCritic 92 · IGN 10</small></div><b>95,3</b></li><li><span class="rank">5</span><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/fe26986a2bd1601004ef0e4e1dfadd02948e3897/library_600x900_2x.jpg?t=1746612330" alt="" loading="lazy" onerror="this.remove()"><div><strong>The Witcher 3: Wild Hunt</strong><small>Metacritic 94 · OpenCritic 93 · IGN 9,3</small></div><b>93,3</b></li><li><span class="rank">6</span><img src="https://www.epicgamersupply.co/d/service-images/game-2025-05-02-1.webp" alt="" loading="lazy" onerror="this.remove()"><div><strong>Astro Bot</strong><small>Metacritic 94 · OpenCritic 94 · IGN 9</small></div><b>92,7</b></li><li><span class="rank">7</span><img src="https://retromagaz.com/uploads/product_boxes/71/17/site_list_2x_f8dbfbcl6_ece0480c.png" alt="" loading="lazy" onerror="this.remove()"><div><strong>Hades</strong><small>Metacritic 93 · OpenCritic 94 · IGN 9</small></div><b>92,3</b></li><li><span class="rank">8</span><img src="https://www.studio.co.uk/images/imgzoom/70/70359269_xxl.jpg" alt="" loading="lazy" onerror="this.remove()"><div><strong>Minecraft: PlayStation 5 Edition</strong><small>Metacritic 89 · OpenCritic 90 · IGN 9,7</small></div><b>92,0</b></li><li><span class="rank">9</span><img src="https://image.api.playstation.com/vulcan/img/rnd/202010/2701/88iRoLoH4Rc1j17I7PwlGoJz.png" alt="" loading="lazy" onerror="this.remove()"><div><strong>Sekiro: Shadows Die Twice</strong><small>Metacritic 90 · OpenCritic 90 · IGN 9,5</small></div><b>91,7</b></li><li><span class="rank">10</span><img src="https://www.mensjournal.com/.image/w_3840,q_auto:good,c_fill,ar_1:1/NDI6MDAwMDAwMDAxMDE3MDY5/expedition-33.jpg?arena_f_auto" alt="" loading="lazy" onerror="this.remove()"><div><strong>Clair Obscur: Expedition 33</strong><small>Metacritic 92 · OpenCritic 92 · IGN 9</small></div><b>91,3</b></li></ol></div>
 <div class="panel"><h3>Verteilung der Durchschnittswerte</h3><div class="row"><span>90+</span><div class="track"><i style="width:37.5%"></i></div><b>15</b></div><div class="row"><span>80–89</span><div class="track"><i style="width:47.5%"></i></div><b>19</b></div><div class="row"><span>70–79</span><div class="track"><i style="width:12.5%"></i></div><b>5</b></div><div class="row"><span>unter 70</span><div class="track"><i style="width:2.5%"></i></div><b>1</b></div>
@@ -140,9 +171,9 @@ ol.top li{background:#ffffff0f}ol.top li:hover{background:#ffffff1a}
 </div></section>
 <div class="stickyavg">⭐ Dein Durchschnitt: <b id="myavg2">–</b> · <span id="mycount2">0/40 bewertet</span></div>
 <div class="controls"><input id="q" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen">
-<select id="sort" aria-label="Sortierung"><option value="avg">Beste Bewertung zuerst</option><option value="name">Name A–Z</option><option value="pct">Fortschritt</option><option value="diff">Schwierigkeit</option><option value="hours">Spielzeit</option><option value="rarity">Seltenheit</option></select></div>
+<select id="sort" aria-label="Sortierung"><option value="avg">Beste Bewertung zuerst</option><option value="name">Name A–Z</option><option value="pct">Fortschritt</option><option value="diff">Schwierigkeit</option><option value="hours">Spielzeit</option><option value="rarity">Seltenheit</option></select><button id="viewtoggle" type="button">☰ Kompakt</button></div>
 <main id="grid"><article class="card" data-name="baldur&#x27;s gate 3" data-avg="97.3" data-pct="91" data-diff="7" data-hours="202" data-rarity="0.8">
-<div class="cover" style="--bg:url('https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png')"><img src="https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png" alt="Cover von Baldur&#x27;s Gate 3" loading="lazy" onerror="this.parentElement.classList.add('nocover');this.remove()">
+<div class="cover shine" style="--bg:url('https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png')"><img src="https://image.api.playstation.com/vulcan/ap/rnd/202309/0603/4711614e69f43a130c1ce0e1c6563b1750e2273d98f149ee.png" alt="Cover von Baldur&#x27;s Gate 3" loading="lazy" onerror="this.parentElement.classList.add('nocover');this.remove()">
 <span class="badge">#1</span><span class="plat">🏆 Platin · 91 %</span></div>
 <div class="body"><h3>Baldur&#x27;s Gate 3</h3>
 <p class="meta">Rollenspiel · 2023 · 🏆 26.12.2025 · 💎 0,8 % haben die Platin</p>
@@ -247,7 +278,7 @@ ol.top li{background:#ffffff0f}ol.top li:hover{background:#ffffff1a}
 <label>💀 Platin-Schwierigkeit <output>7</output>/10 <small>(Schätzung, anpassbar)</small></label>
 <input type="range" min="1" max="10" step="1" value="7" data-game="Hades" data-kind="diff" aria-label="Schwierigkeit für Hades"></div>
 </div></article><article class="card" data-name="minecraft: playstation 5 edition" data-avg="92.0" data-pct="95" data-diff="4" data-hours="101" data-rarity="0.8">
-<div class="cover" style="--bg:url('https://www.studio.co.uk/images/imgzoom/70/70359269_xxl.jpg')"><img src="https://www.studio.co.uk/images/imgzoom/70/70359269_xxl.jpg" alt="Cover von Minecraft: PlayStation 5 Edition" loading="lazy" onerror="this.parentElement.classList.add('nocover');this.remove()">
+<div class="cover shine" style="--bg:url('https://www.studio.co.uk/images/imgzoom/70/70359269_xxl.jpg')"><img src="https://www.studio.co.uk/images/imgzoom/70/70359269_xxl.jpg" alt="Cover von Minecraft: PlayStation 5 Edition" loading="lazy" onerror="this.parentElement.classList.add('nocover');this.remove()">
 <span class="badge">#8</span><span class="plat">🏆 Platin · 95 %</span></div>
 <div class="body"><h3>Minecraft: PlayStation 5 Edition</h3>
 <p class="meta">Sandbox · 2024 · 🏆 13.08.2026 · 💎 0,8 % haben die Platin</p>
@@ -801,4 +832,17 @@ document.querySelectorAll('.scores strong').forEach(el=>{
  const v=parseFloat(el.textContent.replace(',','.'))* (el.textContent.includes(',')?10:1);
  el.style.color=v>=90?'#7dff9a':v>=75?'#9fd8ff':'#ffb26a';
 });
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.card,.panel,.stat,.pod').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+document.querySelectorAll('.stat strong').forEach(el=>{
+ const m=el.textContent.match(/^([\d.]+)(.*)$/);if(!m)return;
+ const target=parseInt(m[1].replace(/\./g,''),10);if(!target||target<40)return;
+ const suffix=m[2];let start=null;
+ const step=t=>{if(!start)start=t;const p=Math.min((t-start)/1200,1);el.textContent=Math.round(target*p).toLocaleString('de-DE')+suffix;if(p<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
+});
+const vt=document.getElementById('viewtoggle');
+try{if(localStorage.getItem('marcel-view')==='compact'){document.body.classList.add('compact');vt.textContent='▦ Groß'}}catch(e){}
+vt.onclick=()=>{const c=document.body.classList.toggle('compact');vt.textContent=c?'▦ Groß':'☰ Kompakt';try{localStorage.setItem('marcel-view',c?'compact':'big')}catch(e){}};
 </script></body></html>
