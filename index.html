@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcels Platin-Trophäen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0e1a;color:#eef1ff}
+header{padding:3rem 1.2rem 2rem;text-align:center;background:radial-gradient(900px 400px at 50% -100px,#2b4acb66,transparent),linear-gradient(#111735,#0b0e1a)}
+h1{font-size:clamp(2rem,6vw,3.6rem);margin:.2rem 0}.sub{color:#aeb8e8}
+.stats{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.6rem auto 0;max-width:900px}
+.stat{background:#ffffff14;border:1px solid #ffffff22;border-radius:16px;padding:.9rem 1.2rem;min-width:130px}
+.stat strong{display:block;font-size:1.7rem}.stat span{color:#aeb8e8;font-size:.85rem}
+.controls{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;padding:1.4rem 1rem 0}
+input,select{background:#171d38;color:#eef1ff;border:1px solid #ffffff2a;border-radius:999px;padding:.7rem 1rem;font-size:1rem}
+main{max-width:1180px;margin:0 auto;padding:1.4rem 1rem 3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.card{background:linear-gradient(160deg,#1a2145,#12172f);border:1px solid #ffffff1f;border-radius:20px;padding:1.1rem;box-shadow:0 12px 30px #0006}
+.top{display:flex;justify-content:space-between}.plat{color:#9fd8ff;font-weight:700}.pct{color:#aeb8e8}
+h2{margin:.55rem 0 .25rem;font-size:1.3rem;line-height:1.25}.trophies{color:#c9d2ff;margin:.2rem 0 1rem}
+.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.scores a{text-decoration:none;color:#eef1ff;background:#ffffff10;border:1px solid #ffffff1c;border-radius:14px;padding:.65rem .4rem;text-align:center}
+.scores a:hover{background:#ffffff1c}.scores span{display:block;font-size:.72rem;color:#aeb8e8;text-transform:uppercase;letter-spacing:.04em}
+.scores strong{font-size:1.55rem}.scores small{color:#aeb8e8}
+.bar{height:8px;background:#ffffff18;border-radius:99px;margin:1rem 0 .45rem;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4da3ff,#9fd8ff,#ffe08a);border-radius:99px}
+.avg{margin:.2rem 0;color:#c9d2ff}.note{color:#8f9bd0;font-size:.83rem;margin:.5rem 0 0}
+footer{text-align:center;color:#8f9bd0;padding:0 1rem 2.5rem;font-size:.9rem;max-width:820px;margin:0 auto}
+</style></head><body>
+<header><div style="font-size:3rem">🏆</div><h1>Marcels Platin-Trophäen</h1>
+<p class="sub">PSN: <strong>xRealMarcel</strong> · 40 Spiele, in denen die Platin-Trophäe erspielt wurde</p>
+<div class="stats">
+<div class="stat"><strong>40</strong><span>Platin</span></div>
+<div class="stat"><strong>2.670</strong><span>Trophäen gesamt</span></div>
+<div class="stat"><strong>Level 316</strong><span>46 % Fortschritt</span></div>
+<div class="stat"><strong>85,9</strong><span>Ø Bewertung / 100</span></div>
+<div class="stat"><strong>Baldur&#x27;s Gate 3</strong><span>Bestbewertet (97,3)</span></div>
+</div></header>
+<div class="controls"><input id="q" type="search" placeholder="Spiel suchen …" aria-label="Spiel suchen">
+<select id="sort" aria-label="Sortierung"><option value="avg">Beste Bewertung zuerst</option><option value="name">Name A–Z</option><option value="pct">Fortschritt</option></select></div>
+<main id="grid"><article class="card" data-name="baldur&#x27;s gate 3" data-avg="97.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">91 %</span></div>
+<h2>Baldur&#x27;s Gate 3</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 4 &nbsp; 🥉 47</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/baldurs-gate-3/" target="_blank" rel="noopener"><span>Metacritic</span><strong>96</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/9136/b/reviews?sort=score-low&page=6" target="_blank" rel="noopener"><span>OpenCritic</span><strong>96</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/baldurs-gate-3-review" target="_blank" rel="noopener"><span>IGN</span><strong>10</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:97.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>97,3</strong> / 100</p>
+
+</article><article class="card" data-name="elden ring" data-avg="97.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Elden Ring</h2>
+<p class="trophies">🥇 3 &nbsp; 🥈 14 &nbsp; 🥉 24</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/elden-ring/" target="_blank" rel="noopener"><span>Metacritic</span><strong>96</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/12090/elden-ring/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>95</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/elden-ring-review" target="_blank" rel="noopener"><span>IGN</span><strong>10</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:97.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>97,0</strong> / 100</p>
+
+</article><article class="card" data-name="hades ii" data-avg="96.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Hades II</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 11 &nbsp; 🥉 36</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/hades-ii/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>94</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/16683/hades-ii/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>94</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/hades-ii" target="_blank" rel="noopener"><span>IGN</span><strong>10</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:96.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>96,0</strong> / 100</p>
+
+</article><article class="card" data-name="god of war ragnarök" data-avg="95.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">84 %</span></div>
+<h2>God of War Ragnarök</h2>
+<p class="trophies">🥇 4 &nbsp; 🥈 15 &nbsp; 🥉 16</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/god-of-war-ragnarok/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>94</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/12919/god-of-war-ragnar-k/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>92</strong><small>/ 100</small></a>
+<a href="https://kraken-stg.ignimgs.com/games/god-of-war-ragnarok" target="_blank" rel="noopener"><span>IGN</span><strong>10</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:95.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>95,3</strong> / 100</p>
+
+</article><article class="card" data-name="the witcher 3: wild hunt" data-avg="93.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>The Witcher 3: Wild Hunt</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 8 &nbsp; 🥉 68</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/the-witcher-3-wild-hunt-complete-edition/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>94</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/463/the-witcher-3-wild-hunt/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>93</strong><small>/ 100</small></a>
+<a href="http://www.ign.com/articles/2015/05/12/the-witcher-3-the-wild-hunt-review" target="_blank" rel="noopener"><span>IGN</span><strong>9,3</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:93.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>93,3</strong> / 100</p>
+<p class="note">Metacritic: PS5 Complete Edition</p>
+</article><article class="card" data-name="astro bot" data-avg="92.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Astro Bot</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 19 &nbsp; 🥉 41</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/astro-bot/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>94</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/17118/astro-bot/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>94</strong><small>/ 100</small></a>
+<a href="https://www.gamespot.com/articles/astro-bot-is-the-best-reviewed-game-of-the-year-so-far/1100-6526323/" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:92.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>92,7</strong> / 100</p>
+
+</article><article class="card" data-name="hades" data-avg="92.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Hades</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 7 &nbsp; 🥉 40</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/hades/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>93</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/10181/hades/reviews?page=8&order=asc" target="_blank" rel="noopener"><span>OpenCritic</span><strong>94</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/hades-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:92.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>92,3</strong> / 100</p>
+
+</article><article class="card" data-name="minecraft: playstation 5 edition" data-avg="92.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">95 %</span></div>
+<h2>Minecraft: PlayStation 5 Edition</h2>
+<p class="trophies">🥇 13 &nbsp; 🥈 35 &nbsp; 🥉 82</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/minecraft/critic-reviews/?platform=playstation-4" target="_blank" rel="noopener"><span>Metacritic</span><strong>89</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/194/minecraft/reviews?sort=score-high" target="_blank" rel="noopener"><span>OpenCritic</span><strong>90</strong><small>/ 100</small></a>
+<a href="http://www.ign.com/articles/2014/09/06/minecraft-ps4-and-xbox-one-review" target="_blank" rel="noopener"><span>IGN</span><strong>9,7</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:92.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>92,0</strong> / 100</p>
+<p class="note">Metacritic/IGN: PS4-Wertung, keine eigene PS5-Wertung</p>
+</article><article class="card" data-name="sekiro: shadows die twice" data-avg="91.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Sekiro: Shadows Die Twice</h2>
+<p class="trophies">🥇 4 &nbsp; 🥈 11 &nbsp; 🥉 18</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/sekiro-shadows-die-twice/" target="_blank" rel="noopener"><span>Metacritic</span><strong>90</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/6630/sekiro-shadows-die-twice/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>90</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/sekiro-shadows-die-twice" target="_blank" rel="noopener"><span>IGN</span><strong>9,5</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:91.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>91,7</strong> / 100</p>
+
+</article><article class="card" data-name="clair obscur: expedition 33" data-avg="91.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Clair Obscur: Expedition 33</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 5 &nbsp; 🥉 48</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/clair-obscur-expedition-33/critic-reviews/" target="_blank" rel="noopener"><span>Metacritic</span><strong>92</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/18026/18026" target="_blank" rel="noopener"><span>OpenCritic</span><strong>92</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/clair-obscur-expedition-33-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:91.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>91,3</strong> / 100</p>
+
+</article><article class="card" data-name="bloodborne" data-avg="91.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Bloodborne</h2>
+<p class="trophies">🥇 7 &nbsp; 🥈 8 &nbsp; 🥉 24</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/bloodborne/?platform=playstation-4" target="_blank" rel="noopener"><span>Metacritic</span><strong>92</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/76/-/reviews" target="_blank" rel="noopener"><span>OpenCritic</span><strong>91</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/bloodborne" target="_blank" rel="noopener"><span>IGN</span><strong>9,1</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:91.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>91,3</strong> / 100</p>
+
+</article><article class="card" data-name="demon&#x27;s souls" data-avg="91.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Demon&#x27;s Souls</h2>
+<p class="trophies">🥇 5 &nbsp; 🥈 9 &nbsp; 🥉 22</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/demons-souls/" target="_blank" rel="noopener"><span>Metacritic</span><strong>92</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/10255/demons-souls-2020-/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>92</strong><small>/ 100</small></a>
+<a href="https://openweb-ign.cdn.zephr.com/games/demons-souls/articles" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:91.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>91,3</strong> / 100</p>
+<p class="note">PS5-Remake (2020)</p>
+</article><article class="card" data-name="resident evil 2" data-avg="91.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Resident Evil 2</h2>
+<p class="trophies">🥇 4 &nbsp; 🥈 10 &nbsp; 🥉 30</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/resident-evil-2/" target="_blank" rel="noopener"><span>Metacritic</span><strong>91</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/6848/resident-evil-2/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>92</strong><small>/ 100</small></a>
+<a href="https://openweb-ign.cdn.zephr.com/articles/2019/01/22/resident-evil-2-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:91.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>91,0</strong> / 100</p>
+<p class="note">Remake (2019)</p>
+</article><article class="card" data-name="split fiction" data-avg="90.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Split Fiction</h2>
+<p class="trophies">🥇 8 &nbsp; 🥈 5 &nbsp; 🥉 7</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/split-fiction/" target="_blank" rel="noopener"><span>Metacritic</span><strong>91</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/18192/split-fiction/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>91</strong><small>/ 100</small></a>
+<a href="https://openweb-ign.cdn.zephr.com/articles/split-fiction-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:90.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>90,7</strong> / 100</p>
+
+</article><article class="card" data-name="big walk" data-avg="90.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Big Walk</h2>
+<p class="trophies">🥇 10 &nbsp; 🥈 2 &nbsp; 🥉 0</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/big-walk/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>91</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/20855/big-walk" target="_blank" rel="noopener"><span>OpenCritic</span><strong>89</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/big-walk/reviews" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:90.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>90,0</strong> / 100</p>
+
+</article><article class="card" data-name="it takes two" data-avg="88.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>It Takes Two</h2>
+<p class="trophies">🥇 10 &nbsp; 🥈 0 &nbsp; 🥉 10</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/it-takes-two/" target="_blank" rel="noopener"><span>Metacritic</span><strong>88</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/10974/-" target="_blank" rel="noopener"><span>OpenCritic</span><strong>88</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/it-takes-two-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:88.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>88,7</strong> / 100</p>
+
+</article><article class="card" data-name="rocket league" data-avg="88.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">87 %</span></div>
+<h2>Rocket League</h2>
+<p class="trophies">🥇 10 &nbsp; 🥈 20 &nbsp; 🥉 50</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/rocket-league/" target="_blank" rel="noopener"><span>Metacritic</span><strong>85</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/1055/-" target="_blank" rel="noopener"><span>OpenCritic</span><strong>87</strong><small>/ 100</small></a>
+<a href="https://openweb-ign.cdn.zephr.com/articles/2017/12/06/rocket-league-review" target="_blank" rel="noopener"><span>IGN</span><strong>9,3</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:88.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>88,3</strong> / 100</p>
+<p class="note">IGN: Re-Review 2017</p>
+</article><article class="card" data-name="phantom blade zero" data-avg="87.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Phantom Blade Zero</h2>
+<p class="trophies">🥇 3 &nbsp; 🥈 14 &nbsp; 🥉 18</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/phantom-blade-zero/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>85</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/19914/phantom-blade-zero" target="_blank" rel="noopener"><span>OpenCritic</span><strong>88</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/phantom-blade-zero/gameplay" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:87.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>87,7</strong> / 100</p>
+
+</article><article class="card" data-name="nioh 2" data-avg="86.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">64 %</span></div>
+<h2>Nioh 2</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 5 &nbsp; 🥉 48</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/nioh-2/critic-reviews/?platform=playstation-4" target="_blank" rel="noopener"><span>Metacritic</span><strong>85</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/8782/nioh-2/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>85</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/nioh-2-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:86.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>86,7</strong> / 100</p>
+
+</article><article class="card" data-name="the blood of dawnwalker" data-avg="85.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>The Blood of Dawnwalker</h2>
+<p class="trophies">🥇 3 &nbsp; 🥈 5 &nbsp; 🥉 38</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/the-blood-of-dawnwalker/critic-reviews/" target="_blank" rel="noopener"><span>Metacritic</span><strong>83</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/20499/the-blood-of-dawnwalker/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>84</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/the-blood-of-dawnwalker/reviews" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:85.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>85,7</strong> / 100</p>
+
+</article><article class="card" data-name="ghost of tsushima" data-avg="85.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">81 %</span></div>
+<h2>Ghost of Tsushima</h2>
+<p class="trophies">🥇 3 &nbsp; 🥈 10 &nbsp; 🥉 51</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/ghost-of-tsushima/" target="_blank" rel="noopener"><span>Metacritic</span><strong>83</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/9592/ghost-of-tsushima/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>84</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/ghost-of-tsushima-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:85.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>85,7</strong> / 100</p>
+<p class="note">Original (PS4)</p>
+</article><article class="card" data-name="ghost of yōtei" data-avg="84.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">63 %</span></div>
+<h2>Ghost of Yōtei</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 7 &nbsp; 🥉 44</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/ghost-of-yotei/" target="_blank" rel="noopener"><span>Metacritic</span><strong>86</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/18449/ghost-of-yotei/reviews?page=6&sort=popularity" target="_blank" rel="noopener"><span>OpenCritic</span><strong>87</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/ghost-of-yotei-review" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:84.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>84,3</strong> / 100</p>
+
+</article><article class="card" data-name="pragmata" data-avg="84.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Pragmata</h2>
+<p class="trophies">🥇 5 &nbsp; 🥈 9 &nbsp; 🥉 21</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/pragmata/critic-reviews/" target="_blank" rel="noopener"><span>Metacritic</span><strong>85</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/19920/pragmata/reviews" target="_blank" rel="noopener"><span>OpenCritic</span><strong>87</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/pragmata" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:84.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>84,0</strong> / 100</p>
+
+</article><article class="card" data-name="star wars jedi: fallen order" data-avg="83.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Star Wars Jedi: Fallen Order</h2>
+<p class="trophies">🥇 3 &nbsp; 🥈 11 &nbsp; 🥉 25</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/star-wars-jedi-fallen-order/" target="_blank" rel="noopener"><span>Metacritic</span><strong>79</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/7407/-/reviews?page=3" target="_blank" rel="noopener"><span>OpenCritic</span><strong>82</strong><small>/ 100</small></a>
+<a href="https://www.gamespot.com/articles/star-wars-jedi-fallen-order-review-roundup/1100-6471481/" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:83.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>83,7</strong> / 100</p>
+
+</article><article class="card" data-name="horizon zero dawn remastered" data-avg="83.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">96 %</span></div>
+<h2>Horizon Zero Dawn Remastered</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 10 &nbsp; 🥉 64</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/horizon-zero-dawn-remastered/" target="_blank" rel="noopener"><span>Metacritic</span><strong>85</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/17569/horizon-zero-dawn-remastered/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>84</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/17569/horizon-zero-dawn-remastered/reviews" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:83.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>83,0</strong> / 100</p>
+<p class="note">IGN: Wertung von IGN Italien, keine eigene Wertung der Hauptredaktion zum Remaster</p>
+</article><article class="card" data-name="mortal shell ii" data-avg="82.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Mortal Shell II</h2>
+<p class="trophies">🥇 1 &nbsp; 🥈 10 &nbsp; 🥉 41</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/mortal-shell-ii/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>84</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/20988/mortal-shell-ii/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>83</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/mortal-shell-ii/reviews" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:82.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>82,3</strong> / 100</p>
+
+</article><article class="card" data-name="stray" data-avg="82.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Stray</h2>
+<p class="trophies">🥇 7 &nbsp; 🥈 9 &nbsp; 🥉 8</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/stray/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>83</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/13386/stray/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>83</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/stray-review" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:82.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>82,0</strong> / 100</p>
+
+</article><article class="card" data-name="saros" data-avg="81.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">86 %</span></div>
+<h2>Saros</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 17 &nbsp; 🥉 34</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/saros/" target="_blank" rel="noopener"><span>Metacritic</span><strong>87</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/19375/saros" target="_blank" rel="noopener"><span>OpenCritic</span><strong>87</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/saros/reviews" target="_blank" rel="noopener"><span>IGN</span><strong>7</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:81.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>81,3</strong> / 100</p>
+
+</article><article class="card" data-name="the elder scrolls iv: oblivion remastered" data-avg="81.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>The Elder Scrolls IV: Oblivion Remastered</h2>
+<p class="trophies">🥇 1 &nbsp; 🥈 14 &nbsp; 🥉 45</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/the-elder-scrolls-iv-oblivion-remastered/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>82</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/18437/18437" target="_blank" rel="noopener"><span>OpenCritic</span><strong>81</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/the-elder-scrolls-iv-oblivion-remastered-review" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:81.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>81,0</strong> / 100</p>
+
+</article><article class="card" data-name="assassin&#x27;s creed shadows" data-avg="80.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">78 %</span></div>
+<h2>Assassin&#x27;s Creed Shadows</h2>
+<p class="trophies">🥇 1 &nbsp; 🥈 11 &nbsp; 🥉 45</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/assassins-creed-shadows/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>81</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/16792/assassins-creed-shadows/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>81</strong><small>/ 100</small></a>
+<a href="https://openweb-ign.cdn.zephr.com/articles/assassins-creed-shadows-review" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:80.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>80,7</strong> / 100</p>
+
+</article><article class="card" data-name="lies of p" data-avg="80.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Lies of P</h2>
+<p class="trophies">🥇 3 &nbsp; 🥈 15 &nbsp; 🥉 35</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/lies-of-p/" target="_blank" rel="noopener"><span>Metacritic</span><strong>80</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/15437/lies-of-p/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>82</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/lies-of-p-review" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:80.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>80,7</strong> / 100</p>
+
+</article><article class="card" data-name="ghostrunner" data-avg="80.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">84 %</span></div>
+<h2>Ghostrunner</h2>
+<p class="trophies">🥇 4 &nbsp; 🥈 17 &nbsp; 🥉 12</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/ghostrunner/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>80</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/10172/ghostrunner/reviews?order=asc&page=4" target="_blank" rel="noopener"><span>OpenCritic</span><strong>81</strong><small>/ 100</small></a>
+<a href="http://www.ign.com/articles/ghostrunner-review?watch" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:80.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>80,3</strong> / 100</p>
+<p class="note">Metacritic: PS5-Version</p>
+</article><article class="card" data-name="cyberpunk 2077" data-avg="80.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Cyberpunk 2077</h2>
+<p class="trophies">🥇 1 &nbsp; 🥈 17 &nbsp; 🥉 39</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/cyberpunk-2077/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>75</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/8525/cyberpunk-2077/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>76</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/cyberpunk-2077-review" target="_blank" rel="noopener"><span>IGN</span><strong>9</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:80.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>80,3</strong> / 100</p>
+<p class="note">Hauptspiel; Phantom Liberty separat höher bewertet</p>
+</article><article class="card" data-name="a way out" data-avg="80.0">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>A Way Out</h2>
+<p class="trophies">🥇 10 &nbsp; 🥈 4 &nbsp; 🥉 0</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/a-way-out/?ftag=MCD-06-10aaa1c" target="_blank" rel="noopener"><span>Metacritic</span><strong>78</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/5413/a-way-out/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>79</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/2018/03/22/a-way-out-review" target="_blank" rel="noopener"><span>IGN</span><strong>8,3</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:80.0%"></i></div>
+<p class="avg">Durchschnitt: <strong>80,0</strong> / 100</p>
+
+</article><article class="card" data-name="the first berserker: khazan" data-avg="79.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>The First Berserker: Khazan</h2>
+<p class="trophies">🥇 1 &nbsp; 🥈 8 &nbsp; 🥉 48</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/the-first-berserker-khazan/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>78</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/17884/the-first-berserker-khazan/reviews?page=5" target="_blank" rel="noopener"><span>OpenCritic</span><strong>81</strong><small>/ 100</small></a>
+<a href="https://kraken-stg.ignimgs.com/games/the-first-berserker-khazan" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:79.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>79,7</strong> / 100</p>
+
+</article><article class="card" data-name="black myth: wukong" data-avg="79.3">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Black Myth: Wukong</h2>
+<p class="trophies">🥇 4 &nbsp; 🥈 9 &nbsp; 🥉 22</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/black-myth-wukong/critic-reviews/?platform=playstation-5" target="_blank" rel="noopener"><span>Metacritic</span><strong>76</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/17160/black-myth-wukong/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>82</strong><small>/ 100</small></a>
+<a href="https://kraken-rc.ignimgs.com/articles/black-myth-wukong-review-pc" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:79.3%"></i></div>
+<p class="avg">Durchschnitt: <strong>79,3</strong> / 100</p>
+<p class="note">Metacritic: PS5-Version (PC: 81)</p>
+</article><article class="card" data-name="dragon ball: sparking! zero" data-avg="77.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Dragon Ball: Sparking! Zero</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 11 &nbsp; 🥉 36</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/dragon-ball-sparking-zero/" target="_blank" rel="noopener"><span>Metacritic</span><strong>81</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/17414/dragon-ball-sparking-zero/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>82</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/dragon-ball-sparking-zero-review" target="_blank" rel="noopener"><span>IGN</span><strong>7</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:77.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>77,7</strong> / 100</p>
+
+</article><article class="card" data-name="wuchang: fallen feathers" data-avg="76.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Wuchang: Fallen Feathers</h2>
+<p class="trophies">🥇 4 &nbsp; 🥈 11 &nbsp; 🥉 24</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/wuchang-fallen-feathers/" target="_blank" rel="noopener"><span>Metacritic</span><strong>74</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/18943/wuchang-fallen-feathers/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>76</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/wuchang-fallen-feathers-review" target="_blank" rel="noopener"><span>IGN</span><strong>8</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:76.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>76,7</strong> / 100</p>
+
+</article><article class="card" data-name="elden ring nightreign" data-avg="75.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Elden Ring Nightreign</h2>
+<p class="trophies">🥇 3 &nbsp; 🥈 16 &nbsp; 🥉 17</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/elden-ring-nightreign/" target="_blank" rel="noopener"><span>Metacritic</span><strong>77</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/18502/elden-ring-nightreign/charts" target="_blank" rel="noopener"><span>OpenCritic</span><strong>80</strong><small>/ 100</small></a>
+<a href="https://www.ign.com/articles/elden-ring-nightreign-review" target="_blank" rel="noopener"><span>IGN</span><strong>7</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:75.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>75,7</strong> / 100</p>
+
+</article><article class="card" data-name="beast of reincarnation" data-avg="67.7">
+<div class="top"><span class="plat">🏆 Platin</span><span class="pct">100 %</span></div>
+<h2>Beast of Reincarnation</h2>
+<p class="trophies">🥇 2 &nbsp; 🥈 11 &nbsp; 🥉 32</p>
+<div class="scores">
+<a href="https://www.metacritic.com/game/beast-of-reincarnation/" target="_blank" rel="noopener"><span>Metacritic</span><strong>71</strong><small>/ 100</small></a>
+<a href="https://opencritic.com/game/20099/beast-of-reincarnation/reviews" target="_blank" rel="noopener"><span>OpenCritic</span><strong>72</strong><small>/ 100</small></a>
+<a href="https://kraken.ignimgs.com/games/beast-of-reincarnation" target="_blank" rel="noopener"><span>IGN</span><strong>6</strong><small>/ 10</small></a>
+</div>
+<div class="bar"><i style="width:67.7%"></i></div>
+<p class="avg">Durchschnitt: <strong>67,7</strong> / 100</p>
+
+</article></main>
+<footer>Bewertungen von Metacritic (bevorzugt PlayStation-Version), OpenCritic (Top Critic Average) und IGN, recherchiert am 22.12.2026. Aggregatwerte können sich durch spätere Reviews noch leicht ändern. Klick auf eine Wertung öffnet die Quelle. Erstellt mit Muse.</footer>
+<script>
+const grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
+q.addEventListener('input',()=>{const v=q.value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.name.includes(v)?'':'none')});
+sort.addEventListener('change',()=>{const cards=[...grid.children];cards.sort((a,b)=>sort.value==='name'?a.dataset.name.localeCompare(b.dataset.name):sort.value==='pct'?parseFloat(b.querySelector('.pct').textContent)-parseFloat(a.querySelector('.pct').textContent):b.dataset.avg-a.dataset.avg);cards.forEach(c=>grid.appendChild(c))});
+</script></body></html>
