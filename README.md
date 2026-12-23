@@ -1,19 +1,22 @@
-# 🏆 Marcels Platin-Trophäen
+# Marcels Platin-Trophäen
 
-Meine persönliche PlayStation-Trophäen-Website – gebaut mit Muse.
+Persönliche PlayStation-Trophäen-Website mit 40 Platin-Spielen.
 
-## Highlights
+## Start
 
-- **40 Platin-Trophäen** aus 2.670 Trophäen insgesamt
-- **5.861 Stunden** Spielzeit in 120 Spielen, davon 2.349 Stunden in den Platin-Spielen
-- Bewertungen von **Metacritic, OpenCritic und IGN** zu jedem Spiel (Gesamtdurchschnitt 85,9/100)
-- Top-3-Podest: Baldur's Gate 3, Elden Ring und Hades II
-- Seltenste Platin: Baldur's Gate 3 und Minecraft mit je nur 0,8 % aller Spieler
-- Spielzeit, Platin-Datum und offizielle PlayStation-Seltenheit pro Spiel
-- Eigene Bewertung und Schwierigkeit pro Spiel, direkt auf der Seite einstellbar
-- Detailansicht, Suche und Sortierung nach Bewertung, Spielzeit, Seltenheit und mehr
+`index.html` direkt im Browser öffnen. Es werden weder ein Build-Schritt noch externe JavaScript-Bibliotheken benötigt. Die Cover liegen lokal unter `images/`. Links zu Kritikerwertungen öffnen die jeweiligen Websites.
 
-## Technik
+## Aufbau
 
-Eine einzige Datei: `index.html` – kein Framework, kein Build-Schritt.
-Einfach im Browser öffnen.
+- `games.js` enthält die zentralen Spieldaten und die geschätzte Schwierigkeit.
+- `app.js` erstellt die Ansichten und verwaltet Suche, Filter, Sortierung und persönliche Bewertungen.
+- `styles.css` enthält die Gestaltung und die Anpassungen für kleine Bildschirme.
+- `tests/app.test.js` prüft Kennzahlen und die Auswahl der Spiele.
+
+Persönliche Bewertungen und Schwierigkeit werden im lokalen Browser-Speicher unter `marcel-platin-v1` abgelegt. Vorhandene Werte aus der früheren Version werden übernommen, sofern sie gültig sind. Browser können die Speicherung bei lokal geöffneten Dateien einschränken.
+
+## Tests
+
+Mit Node.js 18 oder neuer `node --test tests/app.test.js` ausführen.
+
+Die Gesamtwerte für alle 120 Spiele und alle Trophäen sind separat erfasste Angaben. Die Kennzahlen der 40 Platin-Spiele werden aus `games.js` berechnet.
