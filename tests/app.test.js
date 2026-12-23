@@ -46,3 +46,43 @@ test('Statistikgruppen enthalten alle Spiele und summieren Spielzeit', () => {
   const years = chartGroups(games, 'year', {});
   assert.equal(years.reduce((sum, group) => sum + group.value, 0), games.length);
 });
+
+
+test('Entdeckung vermeidet direkte Wiederholungen und empfiehlt passende Spiele', () => {
+  const { pickDiscover, relatedGames } = require('../app.js');
+  assert.equal(pickDiscover([], null, () => 0), null);
+  assert.notEqual(pickDiscover(games, games[0].id, () => 0).id, games[0].id);
+  const related = relatedGames(games[0], games, 3);
+  assert.equal(related.length, 3);
+  assert.ok(related.every(game => game.id !== games[0].id));
+});
+
+test('Karten werden wiederverwendet und nur bei Bedarf verschoben', () => {
+  const { syncCards } = require('../app.js');
+  const children = [];
+  let created = 0;
+  let moves = 0;
+  const container = {
+    children,
+    insertBefore(element, before) {
+      moves++;
+      const old = children.indexOf(element);
+      if (old >= 0) children.splice(old, 1);
+      const index = before ? children.indexOf(before) : children.length;
+      children.splice(index, 0, element);
+    },
+    get lastElementChild() { return children[children.length - 1]; }
+  };
+  const make = game => {
+    created++;
+    return { id: game.id, remove() { children.splice(children.indexOf(this), 1); } };
+  };
+  const cache = new Map();
+  syncCards(container, games.slice(0, 2), cache, make);
+  syncCards(container, games.slice(0, 3), cache, make);
+  assert.equal(created, 3);
+  assert.equal(moves, 3);
+  syncCards(container, [games[2], games[0]], cache, make);
+  assert.deepEqual(children.map(item => item.id), [games[2].id, games[0].id]);
+  assert.equal(created, 3);
+});

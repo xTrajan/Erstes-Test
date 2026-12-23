@@ -46,7 +46,11 @@
       <span id="count" aria-live="polite"></span>
     </div>
     <p id="storage-note" role="status"></p>
-    <div class="personal">Dein Bewertungsdurchschnitt <strong id="myavg">–</strong> <span id="mycount"></span></div>
+    <div class="personal">
+      <div>Dein Bewertungsdurchschnitt <strong id="myavg">–</strong> <span id="mycount"></span></div>
+      <progress id="rating-progress" max="40" value="0" aria-label="Fortschritt deiner Bewertungen"></progress>
+      <span id="favorite-count"></span>
+    </div>
     <div id="grid" class="grid"></div><div id="empty" class="empty-state" hidden><p>Keine passenden Spiele gefunden.</p><button id="reset" type="button" class="action">Suche zurücksetzen</button></div>
     <div class="more-wrap"><button id="more" class="action" type="button" hidden>Weitere Spiele anzeigen</button></div>
   </section>

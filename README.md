@@ -40,3 +40,7 @@ Das aufklappbare Statistik-Menü zeigt Genres, Platin-Jahre, Spielstunden und Sc
 ## Sprachen
 
 Oben rechts lässt sich zwischen Deutsch, Englisch und Dari wechseln. Die Auswahl wird lokal gespeichert. Dari verwendet die Leserichtung von rechts nach links. Übersetzungen und Spielbeschreibungen liegen in `i18n.js`.
+
+## Bedienung und Leistung
+
+Spielkarten werden wiederverwendet und beim Nachladen ergänzt. Bewertungen werden nach kurzer Pause gespeichert und beim Verlassen der Seite abgeschlossen. Die Detailansicht bietet ähnliche Spiele und eine weitere Zufallsauswahl. Animationen respektieren die Systemeinstellung für reduzierte Bewegung.

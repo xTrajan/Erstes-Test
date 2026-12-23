@@ -204,3 +204,22 @@ html[dir="rtl"] .language-picker { right: 1rem; left: auto; }
   header { padding-top: 3.8rem; }
   .language-picker { top: .5rem; right: .65rem; }
 }
+
+
+/* Dezente Übergänge für Sammlung und Entdeckungsansicht */
+.personal { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+#rating-progress { width: min(150px, 40vw); height: 10px; accent-color: var(--gold); }
+#favorite-count { font-size: .85rem; }
+.related-games { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+.related-games h3 { width: 100%; }
+#detail > .action { margin-top: .5rem; }
+@keyframes appear-softly {
+  from { opacity: .65; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card, .chart-bar, #detail { animation: appear-softly .18s ease-out; }
+.card { transition: border-color .18s ease, box-shadow .18s ease; }
+.card:hover { border-color: #f5d67b66; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .chart-bar, #detail { animation: none; transition: none; }
+}

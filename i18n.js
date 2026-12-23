@@ -7,6 +7,9 @@
   Object.keys(descriptions).forEach(function (key) { dictionary.set(key, descriptions[key]); });
 
   var extra = [
+    ['Ähnliche Spiele', 'Similar games', 'بازی‌های مشابه'],
+    ['🎲 Nächstes Spiel entdecken', '🎲 Discover next game', '🎲 کشف بازی بعدی'],
+    ['Fortschritt deiner Bewertungen', 'Your rating progress', 'پیشرفت امتیازدهی شما'],
     ['🏆 Deine Top 3', '🏆 Your top 3', '🏆 سه بازی برتر شما'],
     ['🎮 Spiele entdecken', '🎮 Explore games', '🎮 کاوش بازی‌ها'],
     ['Weitere Spiele anzeigen', 'Show more games', 'نمایش بازی‌های بیشتر'],
@@ -32,6 +35,8 @@
   window.siteLocale = locales[language];
   var originals = new WeakMap();
   var attributes = new WeakMap();
+  var visited = new WeakMap();
+  var version = 0;
 
   function translate(source) {
     if (language === 'de' || !source) return source;
@@ -55,6 +60,9 @@
     }
     if ((match = trimmed.match(/^(\d+) \/ (\d+) bewertet$/))) {
       return source.replace(trimmed, language === 'en' ? match[1] + ' / ' + match[2] + ' rated' : match[1] + ' / ' + match[2] + ' امتیاز داده‌شده');
+    }
+    if ((match = trimmed.match(/^(\d+) \/ (\d+) Favoriten$/))) {
+      return source.replace(trimmed, match[1] + ' / ' + match[2] + (language === 'en' ? ' favorites' : ' علاقه‌مندی'));
     }
     if ((match = trimmed.match(/^(\d+)× Platin$/))) {
       return source.replace(trimmed, match[1] + (language === 'en' ? ' × Platinum' : ' پلاتین'));
@@ -84,6 +92,8 @@
     }
     if (root.nodeType !== 1 && root.nodeType !== 9) return;
     if (root.nodeType === 1 && root.closest('script, style, [data-no-translate]')) return;
+    if (visited.get(root) === version) return;
+    visited.set(root, version);
     if (root.nodeType === 1) {
       var saved = attributes.get(root) || {};
       ['aria-label', 'placeholder', 'alt'].forEach(function (name) {
@@ -101,6 +111,7 @@
   }
 
   function applyLanguage() {
+    version += 1;
     document.documentElement.lang = language === 'fa' ? 'fa-AF' : language;
     document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr';
     window.siteLocale = locales[language];

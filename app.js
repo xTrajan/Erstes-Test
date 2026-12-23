@@ -10,10 +10,45 @@ function normalizeSearch(value) {
   return value.toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
 }
 
+var searchNames = new WeakMap();
+
+function searchableName(game) {
+  if (!searchNames.has(game)) searchNames.set(game, normalizeSearch(game.name));
+  return searchNames.get(game);
+}
+
+function syncCards(container, games, cache, createCard) {
+  games.forEach(function (game, index) {
+    var element = cache.get(game.id);
+    if (!element) {
+      element = createCard(game);
+      cache.set(game.id, element);
+    }
+    var current = container.children[index] || null;
+    if (current !== element) container.insertBefore(element, current);
+  });
+  while (container.children.length > games.length) container.lastElementChild.remove();
+}
+
+function relatedGames(game, games, limit) {
+  return games.filter(function (other) { return other.id !== game.id; })
+    .sort(function (a, b) {
+      var aMatch = Number(a.genre === game.genre) + Number(Boolean(a.souls && game.souls));
+      var bMatch = Number(b.genre === game.genre) + Number(Boolean(b.souls && game.souls));
+      return bMatch - aMatch || average(b) - average(a) || a.name.localeCompare(b.name, 'de');
+    }).slice(0, limit);
+}
+
+function pickDiscover(games, previousId, random) {
+  var choices = games.filter(function (game) { return game.id !== previousId; });
+  if (!choices.length) choices = games;
+  return choices.length ? choices[Math.min(choices.length - 1, Math.floor(random() * choices.length))] : null;
+}
+
 function selectGames(games, query, filter, sort, ratings) {
   var needle = normalizeSearch(query.trim());
   var result = games.filter(function (game) {
-    if (!normalizeSearch(game.name).includes(needle)) return false;
+    if (!searchableName(game).includes(needle)) return false;
     if (filter === 'full') return game.progress === 100;
     if (filter === 'souls') return game.souls;
     if (filter === 'rare') return game.rarity < 5;
@@ -62,7 +97,7 @@ function chartGroups(games, mode, ratings) {
   }]);
 }
 
-if (typeof module !== 'undefined') module.exports = { average: average, selectGames: selectGames, chartGroups: chartGroups };
+if (typeof module !== 'undefined') module.exports = { average: average, selectGames: selectGames, chartGroups: chartGroups, syncCards: syncCards, relatedGames: relatedGames, pickDiscover: pickDiscover };
 
 if (typeof document !== 'undefined') {
   var $ = function (id) { return document.getElementById(id); };
@@ -71,6 +106,8 @@ if (typeof document !== 'undefined') {
   var favoriteKey = 'marcel-platin-favorites-v1';
   var favorites = new Set();
   var visibleLimit = 12;
+  var cardCache = new Map();
+  var saveTimer = null;
   var lastDiscovered = null;
   try {
     var savedFavorites = JSON.parse(localStorage.getItem(favoriteKey) || '[]');
@@ -96,11 +133,27 @@ if (typeof document !== 'undefined') {
     catch (error) { $('storage-note').textContent = 'Bewertungen konnten in diesem Browser nicht gespeichert werden.'; }
   }
 
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveTimer = null; save(); }, 250);
+  }
+
+  function flushSave() {
+    if (saveTimer !== null) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      save();
+    }
+  }
+
+  addEventListener('pagehide', flushSave);
+
   function toggleFavorite(game) {
     if (favorites.has(game.id)) favorites.delete(game.id);
     else favorites.add(game.id);
     try { localStorage.setItem(favoriteKey, JSON.stringify(Array.from(favorites))); }
     catch (error) { $('storage-note').textContent = 'Favoriten konnten in diesem Browser nicht gespeichert werden.'; }
+    updatePersonal();
     if ($('filter').value === 'favorites') {
       renderGrid();
       $('filter').focus();
@@ -148,6 +201,9 @@ if (typeof document !== 'undefined') {
     $('myavg').textContent = values.length
       ? format(values.reduce(function (a, b) { return a + b; }, 0) / values.length) + ' / 10' : '–';
     $('mycount').textContent = values.length + ' / ' + GAMES.length + ' bewertet';
+    $('rating-progress').max = GAMES.length;
+    $('rating-progress').value = values.length;
+    $('favorite-count').textContent = favorites.size + ' / ' + GAMES.length + ' Favoriten';
   }
 
   function detail(game) {
@@ -170,7 +226,23 @@ if (typeof document !== 'undefined') {
       body.append(row);
     });
     body.append(favoriteButton(game));
-    $('modal').showModal();
+    var suggestions = relatedGames(game, GAMES, 3);
+    if (suggestions.length) {
+      var related = node('div', 'related-games');
+      related.append(node('h3', '', 'Ähnliche Spiele'));
+      suggestions.forEach(function (item) {
+        var link = detailButton(item, 'action');
+        link.textContent = item.name;
+        related.append(link);
+      });
+      body.append(related);
+    }
+    var next = node('button', 'action', '🎲 Nächstes Spiel entdecken');
+    next.type = 'button';
+    next.addEventListener('click', discoverGame);
+    body.append(next);
+    if (!$('modal').open) $('modal').showModal();
+    else $('close').focus();
   }
 
   function detailButton(game, className) {
@@ -198,9 +270,10 @@ if (typeof document !== 'undefined') {
       output.textContent = kind === 'rating' && value === 0 ? '–' : format(value);
       ratings[game.name] = ratings[game.name] || {};
       ratings[game.name][kind] = value;
-      save();
+      scheduleSave();
       updatePersonal();
     });
+    input.addEventListener('change', flushSave);
     if (kind === 'diff') input.addEventListener('change', function () {
       if ($('sort').value === 'difficulty') renderGrid();
       renderHard();
@@ -264,7 +337,7 @@ if (typeof document !== 'undefined') {
     var games = selectGames(GAMES, $('q').value, filter === 'favorites' ? 'all' : filter, $('sort').value, ratings);
     if (filter === 'favorites') games = games.filter(function (game) { return favorites.has(game.id); });
     var visible = games.slice(0, visibleLimit);
-    $('grid').replaceChildren.apply($('grid'), visible.map(card));
+    syncCards($('grid'), visible, cardCache, card);
     $('count').textContent = visible.length + ' von ' + games.length + ' Spielen';
     $('empty').hidden = games.length > 0;
     $('more').hidden = visible.length >= games.length;
@@ -448,12 +521,13 @@ if (typeof document !== 'undefined') {
   $('reset').addEventListener('click', function () {
     $('q').value = ''; $('filter').value = 'all'; resetPage();
   });
-  $('discover').addEventListener('click', function () {
-    var choices = GAMES.filter(function (game) { return game.id !== lastDiscovered; });
-    var game = choices[Math.floor(Math.random() * choices.length)];
+  function discoverGame() {
+    var game = pickDiscover(GAMES, lastDiscovered, Math.random);
+    if (!game) return;
     lastDiscovered = game.id;
     detail(game);
-  });
+  }
+  $('discover').addEventListener('click', discoverGame);
   $('close').addEventListener('click', function () { $('modal').close(); });
   $('modal').addEventListener('click', function (event) {
     if (event.target === $('modal')) {
@@ -469,6 +543,8 @@ if (typeof document !== 'undefined') {
   });
   $('chart-mode').addEventListener('change', renderChart);
   document.addEventListener('site-language-change', function () {
+    cardCache.clear();
+    $('grid').replaceChildren();
     ['stats', 'podium', 'ranking', 'rare', 'hard', 'distribution', 'years'].forEach(function (id) { $(id).replaceChildren(); });
     renderOverview();
     renderGrid();
