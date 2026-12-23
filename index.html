@@ -929,9 +929,29 @@ document.getElementById('stand').textContent='Stand: '+new Date().toLocaleDateSt
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
 
 
+
+const modalEl=document.getElementById('modal');
+function openDetail(name,imgSrc){
+ const d=DETAILS[name];if(!d)return;
+ document.getElementById('mbody').innerHTML=(imgSrc?'<img src="'+imgSrc+'" alt="">':'')+'<h2>'+name+'</h2><p class="meta">'+d.genre+' · '+d.year+'</p><p>'+d.desc+'</p>'
+ +'<div class="row"><span>Kritiker-Ø</span><strong>'+String(d.avg).replace('.',',')+' / 100</strong></div>'
+ +'<div class="row"><span>Metacritic / OpenCritic / IGN</span><strong>'+d.scores.join(' · ')+'</strong></div>'
+ +'<div class="row"><span>Spielzeit</span><strong>'+d.hours+' Std.</strong></div>'
+ +'<div class="row"><span>Fortschritt</span><strong>'+d.prog+' %</strong></div>'
+ +(d.date?'<div class="row"><span>Platin erspielt</span><strong>'+d.date+'</strong></div>':'')
+ +(d.rarity?'<div class="row"><span>Seltenheit</span><strong>nur '+d.rarity+' % haben die Platin</strong></div>':'');
+ modalEl.hidden=false;
+}
 document.addEventListener('click',e=>{
- const l=e.target.closest('label[for^="det-"]');if(!l)return;
- const box=document.getElementById(l.getAttribute('for'));if(!box)return;
- e.preventDefault();box.checked=!box.checked;
+ const l=e.target.closest('label[for^="det-"]');
+ if(l){e.preventDefault();
+   const slug=l.getAttribute('for').slice(4);
+   const name=Object.keys(DETAILS).find(n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')===slug);
+   const img=l.querySelector('img')||document.querySelector('#det-'+slug+' + .det-overlay img');
+   if(name)openDetail(name,img?img.src:'');
+   return;
+ }
+ if(e.target===modalEl)modalEl.hidden=true;
 });
+document.getElementById('mclose').addEventListener('click',()=>modalEl.hidden=true);
 </script></body></html>
