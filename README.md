@@ -20,3 +20,7 @@ Persönliche Bewertungen und Schwierigkeit werden im lokalen Browser-Speicher un
 Mit Node.js 18 oder neuer `node --test tests/app.test.js` ausführen.
 
 Die Gesamtwerte für alle 120 Spiele und alle Trophäen sind separat erfasste Angaben. Die Kennzahlen der 40 Platin-Spiele werden aus `games.js` berechnet.
+
+## Entdecken und Favoriten
+
+Die Sammlung lädt jeweils zwölf Karten. Über „Zufälliges Spiel“ öffnet sich eine Detailansicht. Favoriten werden getrennt von Bewertungen im Browser gespeichert und lassen sich über den Filter anzeigen. Eigene Bewertungen sind pro Karte aufklappbar.

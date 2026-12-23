@@ -115,3 +115,33 @@ footer { text-align: center; padding: 2rem 1rem; }
   html { scroll-behavior: auto; }
   .cup { animation: none; }
 }
+
+
+/* Sammlung und Entdeckungsfunktionen */
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.section-heading h2, .section-heading p { margin: .25rem 0; }
+.action, .favorite {
+  border: 1px solid var(--line); border-radius: 999px; padding: .65rem 1rem;
+  color: #f5f7ff; background: #27335f; font-weight: 600;
+}
+.action:hover, .favorite:hover { border-color: var(--gold); }
+#discover { background: linear-gradient(130deg, #f5d67b, #eab75d); color: #211a0d; }
+.favorite { font-size: .9rem; }
+.favorite[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); }
+.personal-settings { margin-top: .8rem; }
+.personal-settings summary, .overview-details summary {
+  cursor: pointer; color: var(--muted); font-weight: 600; padding: .5rem 0;
+}
+.personal-settings .mine { margin-top: .4rem; }
+.overview-details .panels { margin-top: .8rem; }
+.more-wrap, .empty-state { text-align: center; padding: 1.2rem 0; }
+#count { color: var(--muted); }
+.personal { color: var(--muted); font-size: .95rem; }
+.personal strong { margin: 0 .35rem; }
+#detail .favorite { margin-top: .9rem; }
+.cover img { transition: transform .2s ease; }
+.cover:hover img { transform: scale(1.025); }
+@media (prefers-reduced-motion: reduce) {
+  .cover img { transition: none; }
+  .cover:hover img { transform: none; }
+}

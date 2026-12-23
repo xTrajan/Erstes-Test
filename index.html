@@ -18,26 +18,18 @@
     <div id="stats" class="stats"></div>
   </header>
   <nav class="mainnav" aria-label="Bereiche">
-    <a href="#uebersicht">Übersicht</a><a href="#top10">Top 10</a>
-    <a href="#spiele">Alle Spiele</a><a href="#timeline">Timeline</a>
+    <a href="#uebersicht">Übersicht</a><a href="#spiele">Spiele</a>
+    <a href="#top10">Ranglisten</a><a href="#timeline">Timeline</a>
   </nav>
   <section class="wrap"><h2>🏆 Deine Top 3</h2><div id="podium" class="podium"></div></section>
-  <section class="wrap" id="top10"><h2>🏅 Ranglisten</h2>
-    <div class="panels">
-      <div class="panel"><h3>Top 10 nach Bewertung</h3><ol id="ranking" class="ranking"></ol></div>
-      <div class="panel"><h3>Seltenste Platins</h3><ol id="rare" class="ranking"></ol></div>
-      <div class="panel"><h3>Verteilung der Bewertungen</h3><div id="distribution"></div></div>
-      <div class="panel"><h3>Härteste Platins · Schätzung</h3><ol id="hard" class="ranking"></ol></div>
-    </div>
-  </section>
   <section class="wrap" id="spiele">
-    <h2>🎮 Alle Spiele</h2>
+    <div class="section-heading"><div><h2>🎮 Spiele entdecken</h2><p class="meta">Suche in der Sammlung oder lass dich überraschen.</p></div><button id="discover" class="action" type="button">🎲 Zufälliges Spiel</button></div>
     <div class="controls">
       <label>Suche <input id="q" type="search" placeholder="Spiel suchen …"></label>
       <label>Filter <select id="filter">
         <option value="all">Alle</option><option value="full">100 % geschafft</option>
         <option value="souls">Soulslikes</option><option value="rare">Selten unter 5 %</option>
-        <option value="2025">Platin 2025</option>
+        <option value="2025">Platin 2025</option><option value="favorites">Meine Favoriten</option>
       </select></label>
       <label>Sortierung <select id="sort">
         <option value="avg">Beste Bewertung</option><option value="name">Name</option>
@@ -48,7 +40,17 @@
     </div>
     <p id="storage-note" role="status"></p>
     <div class="personal">Dein Bewertungsdurchschnitt <strong id="myavg">–</strong> <span id="mycount"></span></div>
-    <div id="grid" class="grid"></div><p id="empty" hidden>Keine Spiele gefunden.</p>
+    <div id="grid" class="grid"></div><div id="empty" class="empty-state" hidden><p>Keine passenden Spiele gefunden.</p><button id="reset" type="button" class="action">Suche zurücksetzen</button></div>
+    <div class="more-wrap"><button id="more" class="action" type="button" hidden>Weitere Spiele anzeigen</button></div>
+  </section>
+  <section class="wrap" id="top10"><h2>🏅 Ranglisten</h2>
+    <details class="overview-details"><summary>Ranglisten und Statistiken öffnen</summary><div class="panels">
+      <div class="panel"><h3>Top 10 nach Bewertung</h3><ol id="ranking" class="ranking"></ol></div>
+      <div class="panel"><h3>Seltenste Platins</h3><ol id="rare" class="ranking"></ol></div>
+      <div class="panel"><h3>Verteilung der Bewertungen</h3><div id="distribution"></div></div>
+      <div class="panel"><h3>Härteste Platins · Schätzung</h3><ol id="hard" class="ranking"></ol></div>
+    </div>
+    </details>
   </section>
   <section class="wrap" id="timeline"><div class="panel"><h2>📅 Deine Platin-Timeline</h2><div id="years"></div></div></section>
   <footer>Persönliche Sammlung · Bewertungen werden in diesem Browser gespeichert.</footer>

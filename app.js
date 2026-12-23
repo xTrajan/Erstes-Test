@@ -6,10 +6,14 @@ function average(game) {
   }, 0) / game.scores.length * 10) / 10;
 }
 
+function normalizeSearch(value) {
+  return value.toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+}
+
 function selectGames(games, query, filter, sort, ratings) {
-  var needle = query.trim().toLocaleLowerCase('de');
+  var needle = normalizeSearch(query.trim());
   var result = games.filter(function (game) {
-    if (!game.name.toLocaleLowerCase('de').includes(needle)) return false;
+    if (!normalizeSearch(game.name).includes(needle)) return false;
     if (filter === 'full') return game.progress === 100;
     if (filter === 'souls') return game.souls;
     if (filter === 'rare') return game.rarity < 5;
@@ -38,6 +42,16 @@ if (typeof document !== 'undefined') {
   var $ = function (id) { return document.getElementById(id); };
   var format = function (number) { return number.toLocaleString('de-DE', { maximumFractionDigits: 1 }); };
   var key = 'marcel-platin-v1';
+  var favoriteKey = 'marcel-platin-favorites-v1';
+  var favorites = new Set();
+  var visibleLimit = 12;
+  var lastDiscovered = null;
+  try {
+    var savedFavorites = JSON.parse(localStorage.getItem(favoriteKey) || '[]');
+    if (Array.isArray(savedFavorites)) savedFavorites.forEach(function (id) {
+      if (GAMES.some(function (game) { return game.id === id; })) favorites.add(id);
+    });
+  } catch (error) { /* Storage can be unavailable. */ }
   var ratings = {};
   try {
     var saved = JSON.parse(localStorage.getItem(key) || '{}');
@@ -54,6 +68,37 @@ if (typeof document !== 'undefined') {
   function save() {
     try { localStorage.setItem(key, JSON.stringify(ratings)); }
     catch (error) { $('storage-note').textContent = 'Bewertungen konnten in diesem Browser nicht gespeichert werden.'; }
+  }
+
+  function toggleFavorite(game) {
+    if (favorites.has(game.id)) favorites.delete(game.id);
+    else favorites.add(game.id);
+    try { localStorage.setItem(favoriteKey, JSON.stringify(Array.from(favorites))); }
+    catch (error) { $('storage-note').textContent = 'Favoriten konnten in diesem Browser nicht gespeichert werden.'; }
+    if ($('filter').value === 'favorites') {
+      renderGrid();
+      $('filter').focus();
+    } else {
+      document.querySelectorAll('[data-favorite="' + game.id + '"]').forEach(function (button) {
+        var active = favorites.has(game.id);
+        button.textContent = active ? '★ Favorit' : '☆ Als Favorit speichern';
+        button.setAttribute('aria-pressed', String(active));
+      });
+    }
+  }
+
+  function favoriteButton(game) {
+    var button = node('button', 'favorite');
+    button.type = 'button';
+    button.dataset.favorite = game.id;
+    function update() {
+      var active = favorites.has(game.id);
+      button.textContent = active ? '★ Favorit' : '☆ Als Favorit speichern';
+      button.setAttribute('aria-pressed', String(active));
+    }
+    update();
+    button.addEventListener('click', function () { toggleFavorite(game); update(); });
+    return button;
   }
 
   function node(tag, className, text) {
@@ -98,6 +143,7 @@ if (typeof document !== 'undefined') {
       row.append(node('span', '', pair[0]), node('strong', '', pair[1]));
       body.append(row);
     });
+    body.append(favoriteButton(game));
     $('modal').showModal();
   }
 
@@ -162,21 +208,28 @@ if (typeof document !== 'undefined') {
     var fill = node('i');
     fill.style.width = average(game) + '%';
     bar.append(fill);
-    body.append(scores, bar, node('p', 'avg', 'Durchschnitt ' + format(average(game)) + ' / 100'));
+    body.append(scores, bar, node('p', 'avg', 'Durchschnitt ' + format(average(game)) + ' / 100'), favoriteButton(game));
     var mine = node('div', 'mine');
     var entry = ratings[game.name] || {};
     mine.append(slider(game, 'rating', '⭐ Deine Bewertung', 0, 10, 0.5, entry.rating || 0),
       slider(game, 'diff', '💀 Platin-Schwierigkeit', 1, 10, 1, entry.diff == null ? game.difficulty : entry.diff));
-    body.append(mine);
+    var personal = node('details', 'personal-settings');
+    personal.append(node('summary', '', 'Eigene Bewertung & Schwierigkeit'), mine);
+    body.append(personal);
     article.append(button, body);
     return article;
   }
 
   function renderGrid() {
-    var games = selectGames(GAMES, $('q').value, $('filter').value, $('sort').value, ratings);
-    $('grid').replaceChildren.apply($('grid'), games.map(card));
-    $('count').textContent = games.length + ' von ' + GAMES.length + ' Spielen';
+    var filter = $('filter').value;
+    var games = selectGames(GAMES, $('q').value, filter === 'favorites' ? 'all' : filter, $('sort').value, ratings);
+    if (filter === 'favorites') games = games.filter(function (game) { return favorites.has(game.id); });
+    var visible = games.slice(0, visibleLimit);
+    $('grid').replaceChildren.apply($('grid'), visible.map(card));
+    $('count').textContent = visible.length + ' von ' + games.length + ' Spielen';
     $('empty').hidden = games.length > 0;
+    $('more').hidden = visible.length >= games.length;
+    $('more').textContent = 'Weitere ' + Math.min(12, games.length - visible.length) + ' Spiele anzeigen';
   }
 
   function renderHard() {
@@ -253,9 +306,20 @@ if (typeof document !== 'undefined') {
     });
   }
 
-  $('q').addEventListener('input', renderGrid);
-  $('filter').addEventListener('change', renderGrid);
-  $('sort').addEventListener('change', renderGrid);
+  function resetPage() { visibleLimit = 12; renderGrid(); }
+  $('q').addEventListener('input', resetPage);
+  $('filter').addEventListener('change', resetPage);
+  $('sort').addEventListener('change', resetPage);
+  $('more').addEventListener('click', function () { visibleLimit += 12; renderGrid(); });
+  $('reset').addEventListener('click', function () {
+    $('q').value = ''; $('filter').value = 'all'; resetPage();
+  });
+  $('discover').addEventListener('click', function () {
+    var choices = GAMES.filter(function (game) { return game.id !== lastDiscovered; });
+    var game = choices[Math.floor(Math.random() * choices.length)];
+    lastDiscovered = game.id;
+    detail(game);
+  });
   $('close').addEventListener('click', function () { $('modal').close(); });
   $('modal').addEventListener('click', function (event) {
     if (event.target === $('modal')) {

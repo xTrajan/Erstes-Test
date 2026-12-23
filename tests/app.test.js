@@ -28,3 +28,9 @@ test('Sortierung verwendet persönliche Schwierigkeit und verändert die Quelle 
   const scores = selectGames(games, '', 'all', 'avg', {}).map(average);
   assert.ok(scores.every((score, i) => i === 0 || scores[i - 1] >= score));
 });
+
+
+test('Suche findet Namen mit Akzenten und unterschiedlicher Großschreibung', () => {
+  assert.equal(selectGames(games, 'yotei', 'all', 'name', {}).length, 1);
+  assert.equal(selectGames(games, '  RAGNARÖK  ', 'all', 'name', {}).length, 1);
+});
