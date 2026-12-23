@@ -19,7 +19,7 @@
   </header>
   <nav class="mainnav" aria-label="Bereiche">
     <a href="#uebersicht">Übersicht</a><a href="#spiele">Spiele</a>
-    <a href="#top10">Ranglisten</a><a href="#timeline">Timeline</a>
+    <a href="#vergleich">Vergleich</a><a href="#top10">Ranglisten</a><a href="#timeline">Timeline</a>
   </nav>
   <section class="wrap"><h2>🏆 Deine Top 3</h2><div id="podium" class="podium"></div></section>
   <section class="wrap" id="spiele">
@@ -42,6 +42,18 @@
     <div class="personal">Dein Bewertungsdurchschnitt <strong id="myavg">–</strong> <span id="mycount"></span></div>
     <div id="grid" class="grid"></div><div id="empty" class="empty-state" hidden><p>Keine passenden Spiele gefunden.</p><button id="reset" type="button" class="action">Suche zurücksetzen</button></div>
     <div class="more-wrap"><button id="more" class="action" type="button" hidden>Weitere Spiele anzeigen</button></div>
+  </section>
+  <section class="wrap" id="vergleich">
+    <div class="panel compare-panel">
+      <h2>⚖️ Spiele vergleichen</h2>
+      <p class="meta">Wähle zwei Spiele und entdecke die Unterschiede.</p>
+      <div class="compare-selects">
+        <label>Spiel 1 <select id="compare-a"></select></label>
+        <button id="swap" class="action" type="button" aria-label="Spiele tauschen">⇄</button>
+        <label>Spiel 2 <select id="compare-b"></select></label>
+      </div>
+      <div id="comparison" aria-live="polite"></div>
+    </div>
   </section>
   <section class="wrap" id="top10"><h2>🏅 Ranglisten</h2>
     <details class="overview-details"><summary>Ranglisten und Statistiken öffnen</summary><div class="panels">

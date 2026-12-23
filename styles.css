@@ -148,3 +148,23 @@ footer { text-align: center; padding: 2rem 1rem; }
 
 /* Das Minecraft-Key-Art ist im Querformat gestaltet. */
 .wide-cover img { object-fit: cover; object-position: center; }
+
+
+.card-actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.card-actions .action { font-size: .9rem; }
+#vergleich { scroll-margin-top: 5rem; }
+.compare-selects { display: flex; align-items: end; gap: .7rem; flex-wrap: wrap; }
+.compare-selects label { display: grid; flex: 1; min-width: 0; gap: .3rem; color: var(--muted); }
+.compare-selects select { width: 100%; }
+.compare-covers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+.compare-game { display: grid; justify-items: center; gap: .4rem; text-align: center; }
+.compare-game img { width: 100%; height: 150px; object-fit: contain; border-radius: 12px; }
+.compare-row { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: .5rem; align-items: center;
+  text-align: center; padding: .65rem .2rem; border-top: 1px solid var(--line); }
+.compare-row span { color: var(--muted); font-size: .9rem; }
+@media (max-width: 560px) {
+  .compare-selects { display: grid; grid-template-columns: 1fr auto; }
+  .compare-selects label:last-child { grid-column: 1 / -1; }
+  .compare-game img { height: 105px; }
+  .compare-row { font-size: .85rem; }
+}

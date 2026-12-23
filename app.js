@@ -178,6 +178,7 @@ if (typeof document !== 'undefined') {
     if (kind === 'diff') input.addEventListener('change', function () {
       if ($('sort').value === 'difficulty') renderGrid();
       renderHard();
+      renderComparison();
     });
     wrapper.append(caption, input);
     return wrapper;
@@ -208,7 +209,18 @@ if (typeof document !== 'undefined') {
     var fill = node('i');
     fill.style.width = average(game) + '%';
     bar.append(fill);
-    body.append(scores, bar, node('p', 'avg', 'Durchschnitt ' + format(average(game)) + ' / 100'), favoriteButton(game));
+    var actions = node('div', 'card-actions');
+    var compare = node('button', 'action', '⚖️ Vergleichen');
+    compare.type = 'button';
+    compare.addEventListener('click', function () {
+      $('compare-a').value = game.id;
+      if ($('compare-b').value === game.id) $('compare-b').value = GAMES.find(function (item) { return item.id !== game.id; }).id;
+      renderComparison();
+      $('vergleich').scrollIntoView({ behavior: 'smooth' });
+      $('compare-a').focus({ preventScroll: true });
+    });
+    actions.append(favoriteButton(game), compare);
+    body.append(scores, bar, node('p', 'avg', 'Durchschnitt ' + format(average(game)) + ' / 100'), actions);
     var mine = node('div', 'mine');
     var entry = ratings[game.name] || {};
     mine.append(slider(game, 'rating', '⭐ Deine Bewertung', 0, 10, 0.5, entry.rating || 0),
@@ -230,6 +242,59 @@ if (typeof document !== 'undefined') {
     $('empty').hidden = games.length > 0;
     $('more').hidden = visible.length >= games.length;
     $('more').textContent = 'Weitere ' + Math.min(12, games.length - visible.length) + ' Spiele anzeigen';
+  }
+
+  function renderComparison() {
+    var first = GAMES.find(function (game) { return game.id === $('compare-a').value; });
+    var second = GAMES.find(function (game) { return game.id === $('compare-b').value; });
+    var area = $('comparison');
+    area.replaceChildren();
+    if (!first || !second) return;
+    if (first.id === second.id) {
+      area.append(node('p', 'meta', 'Bitte wähle zwei unterschiedliche Spiele.'));
+      return;
+    }
+    var headings = node('div', 'compare-covers');
+    [first, second].forEach(function (game) {
+      var item = node('div', 'compare-game');
+      item.append(cover(game, true), node('strong', '', game.name));
+      headings.append(item);
+    });
+    area.append(headings);
+    var metrics = [
+      ['Kritiker-Durchschnitt', function (g) { return format(average(g)) + ' / 100'; }],
+      ['Spielzeit', function (g) { return format(g.hours) + ' Std.'; }],
+      ['Schwierigkeit', function (g) { return format((ratings[g.name] || {}).diff || g.difficulty) + ' / 10'; }],
+      ['Seltenheit', function (g) { return format(g.rarity) + ' %'; }],
+      ['Fortschritt', function (g) { return format(g.progress) + ' %'; }],
+      ['Platin-Datum', function (g) { return g.date; }]
+    ];
+    metrics.forEach(function (metric) {
+      var row = node('div', 'compare-row');
+      row.append(node('strong', '', metric[1](first)), node('span', '', metric[0]), node('strong', '', metric[1](second)));
+      area.append(row);
+    });
+  }
+
+  function setupComparison() {
+    var sorted = selectGames(GAMES, '', 'all', 'name', ratings);
+    ['compare-a', 'compare-b'].forEach(function (id) {
+      sorted.forEach(function (game) {
+        var option = node('option', '', game.name);
+        option.value = game.id;
+        $(id).append(option);
+      });
+      $(id).addEventListener('change', renderComparison);
+    });
+    $('compare-a').value = GAMES[0].id;
+    $('compare-b').value = GAMES[1].id;
+    $('swap').addEventListener('click', function () {
+      var previous = $('compare-a').value;
+      $('compare-a').value = $('compare-b').value;
+      $('compare-b').value = previous;
+      renderComparison();
+    });
+    renderComparison();
   }
 
   function renderHard() {
@@ -330,6 +395,7 @@ if (typeof document !== 'undefined') {
   addEventListener('scroll', function () { $('top').hidden = scrollY < 700; }, { passive: true });
   $('top').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
   renderOverview();
+  setupComparison();
   renderGrid();
   updatePersonal();
 }

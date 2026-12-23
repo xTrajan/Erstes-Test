@@ -28,3 +28,7 @@ Die Sammlung lädt jeweils zwölf Karten. Über „Zufälliges Spiel“ öffnet 
 ## Minecraft-Cover
 
 Das Minecraft-Motiv stammt aus dem [offiziellen Key-Art-Update](https://www.minecraft.net/en-us/article/key-art-update). Bildrechte liegen bei Microsoft/Mojang.
+
+## Spiele vergleichen
+
+Über „Vergleichen“ auf einer Karte oder den Bereich „Vergleich“ lassen sich zwei Spiele anhand ihrer Kennzahlen gegenüberstellen.
