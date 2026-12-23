@@ -145,3 +145,6 @@ footer { text-align: center; padding: 2rem 1rem; }
   .cover img { transition: none; }
   .cover:hover img { transform: none; }
 }
+
+/* Das Minecraft-Key-Art ist im Querformat gestaltet. */
+.wide-cover img { object-fit: cover; object-position: center; }

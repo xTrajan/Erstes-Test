@@ -185,7 +185,7 @@ if (typeof document !== 'undefined') {
 
   function card(game) {
     var article = node('article', 'card');
-    var button = detailButton(game, 'cover');
+    var button = detailButton(game, game.id === '08' ? 'cover wide-cover' : 'cover');
     button.append(cover(game, true), node('span', 'badge', '🏆 Platin · ' + format(game.progress) + ' %'));
     var body = node('div', 'body');
     var title = node('h3');

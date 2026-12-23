@@ -24,3 +24,7 @@ Die Gesamtwerte für alle 120 Spiele und alle Trophäen sind separat erfasste An
 ## Entdecken und Favoriten
 
 Die Sammlung lädt jeweils zwölf Karten. Über „Zufälliges Spiel“ öffnet sich eine Detailansicht. Favoriten werden getrennt von Bewertungen im Browser gespeichert und lassen sich über den Filter anzeigen. Eigene Bewertungen sind pro Karte aufklappbar.
+
+## Minecraft-Cover
+
+Das Minecraft-Motiv stammt aus dem [offiziellen Key-Art-Update](https://www.minecraft.net/en-us/article/key-art-update). Bildrechte liegen bei Microsoft/Mojang.
