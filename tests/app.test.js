@@ -34,3 +34,15 @@ test('Suche findet Namen mit Akzenten und unterschiedlicher Großschreibung', ()
   assert.equal(selectGames(games, 'yotei', 'all', 'name', {}).length, 1);
   assert.equal(selectGames(games, '  RAGNARÖK  ', 'all', 'name', {}).length, 1);
 });
+
+
+test('Statistikgruppen enthalten alle Spiele und summieren Spielzeit', () => {
+  const { chartGroups } = require('../app.js');
+  const genres = chartGroups(games, 'genre', {});
+  assert.equal(genres.reduce((sum, group) => sum + group.value, 0), games.length);
+  assert.equal(genres.reduce((sum, group) => sum + group.games.length, 0), games.length);
+  const hours = chartGroups(games, 'hours', {});
+  assert.equal(hours.reduce((sum, group) => sum + group.value, 0), 2349);
+  const years = chartGroups(games, 'year', {});
+  assert.equal(years.reduce((sum, group) => sum + group.value, 0), games.length);
+});

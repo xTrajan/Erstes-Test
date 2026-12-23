@@ -32,3 +32,7 @@ Das Minecraft-Motiv stammt aus dem [offiziellen Key-Art-Update](https://www.mine
 ## Spiele vergleichen
 
 Über „Vergleichen“ auf einer Karte oder den Bereich „Vergleich“ lassen sich zwei Spiele anhand ihrer Kennzahlen gegenüberstellen.
+
+## Interaktive Statistiken
+
+Das aufklappbare Statistik-Menü zeigt Genres, Platin-Jahre, Spielstunden und Schwierigkeit. Ein Klick auf einen Balken öffnet die zugehörigen Spiele. Die Diagramme werden erst beim Öffnen erstellt.

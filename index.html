@@ -19,7 +19,7 @@
   </header>
   <nav class="mainnav" aria-label="Bereiche">
     <a href="#uebersicht">Übersicht</a><a href="#spiele">Spiele</a>
-    <a href="#vergleich">Vergleich</a><a href="#top10">Ranglisten</a><a href="#timeline">Timeline</a>
+    <a href="#vergleich">Vergleich</a><a href="#statistiken" id="stats-link">Statistiken</a><a href="#top10">Ranglisten</a><a href="#timeline">Timeline</a>
   </nav>
   <section class="wrap"><h2>🏆 Deine Top 3</h2><div id="podium" class="podium"></div></section>
   <section class="wrap" id="spiele">
@@ -54,6 +54,24 @@
       </div>
       <div id="comparison" aria-live="polite"></div>
     </div>
+  </section>
+  <section class="wrap" id="statistiken">
+    <details class="panel stats-dropdown" id="stats-dropdown">
+      <summary><span>📊 Interaktive Statistiken</span><small>Sammlung erkunden</small></summary>
+      <div class="stats-content">
+        <label class="chart-choice">Ansicht
+          <select id="chart-mode">
+            <option value="genre">Genres</option>
+            <option value="year">Platin nach Jahr</option>
+            <option value="hours">Spielzeit nach Genre</option>
+            <option value="difficulty">Schwierigkeit</option>
+          </select>
+        </label>
+        <p id="chart-note" class="meta"></p>
+        <div id="chart-bars" class="chart-bars"></div>
+        <div id="chart-games" class="chart-games" aria-live="polite"></div>
+      </div>
+    </details>
   </section>
   <section class="wrap" id="top10"><h2>🏅 Ranglisten</h2>
     <details class="overview-details"><summary>Ranglisten und Statistiken öffnen</summary><div class="panels">

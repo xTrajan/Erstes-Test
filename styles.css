@@ -168,3 +168,26 @@ footer { text-align: center; padding: 2rem 1rem; }
   .compare-game img { height: 105px; }
   .compare-row { font-size: .85rem; }
 }
+
+
+.stats-dropdown { padding: .8rem 1.2rem; }
+.stats-dropdown summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; }
+.stats-dropdown summary small { color: var(--muted); font-size: .85rem; font-weight: 400; margin-left: .5rem; }
+.stats-content { max-width: 760px; margin: 1rem auto; }
+.chart-choice { display: flex; align-items: center; gap: .6rem; color: var(--muted); flex-wrap: wrap; }
+.chart-bars { display: grid; gap: .35rem; }
+.chart-bar { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(60px, 2fr) 4.5rem;
+  align-items: center; gap: .65rem; width: 100%; padding: .5rem; text-align: left;
+  border: 1px solid transparent; border-radius: 10px; background: transparent; color: inherit; }
+.chart-bar:hover, .chart-bar[aria-pressed="true"] { background: #ffffff10; border-color: var(--line); }
+.chart-bar strong { text-align: right; font-size: .9rem; }
+.chart-label { font-size: .9rem; overflow-wrap: anywhere; }
+.chart-track { display: block; height: 12px; border-radius: 99px; background: #ffffff12; overflow: hidden; }
+.chart-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--gold)); }
+.chart-games h3 { margin-top: 1rem; }
+.chart-game-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chart-game-list .action { font-size: .85rem; }
+@media (max-width: 560px) {
+  .stats-dropdown summary small { display: block; margin: .25rem 0 0 1rem; }
+  .chart-bar { grid-template-columns: minmax(82px, 1fr) minmax(45px, 1fr) 3.8rem; gap: .35rem; padding: .4rem .2rem; }
+}

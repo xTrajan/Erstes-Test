@@ -36,7 +36,33 @@ function selectGames(games, query, filter, sort, ratings) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = { average: average, selectGames: selectGames };
+function chartGroups(games, mode, ratings) {
+  var groups = new Map();
+  games.forEach(function (game) {
+    var label;
+    if (mode === 'year') label = game.date.slice(-4);
+    else if (mode === 'difficulty') {
+      var difficulty = (ratings[game.name] || {}).diff || game.difficulty;
+      label = difficulty <= 3 ? '1–3 · Leicht' : difficulty <= 6 ? '4–6 · Mittel' : difficulty <= 8 ? '7–8 · Schwer' : '9–10 · Sehr schwer';
+    } else label = game.genre;
+    if (!groups.has(label)) groups.set(label, { label: label, value: 0, games: [] });
+    var group = groups.get(label);
+    group.games.push(game);
+    group.value += mode === 'hours' ? game.hours : 1;
+  });
+  var result = Array.from(groups.values());
+  if (mode === 'year' || mode === 'difficulty') return result.sort(function (a, b) { return a.label.localeCompare(b.label, 'de'); });
+  result.sort(function (a, b) { return b.value - a.value || a.label.localeCompare(b.label, 'de'); });
+  if (result.length <= 8) return result;
+  var rest = result.slice(7);
+  return result.slice(0, 7).concat([{
+    label: 'Weitere Genres',
+    value: rest.reduce(function (sum, group) { return sum + group.value; }, 0),
+    games: [].concat.apply([], rest.map(function (group) { return group.games; }))
+  }]);
+}
+
+if (typeof module !== 'undefined') module.exports = { average: average, selectGames: selectGames, chartGroups: chartGroups };
 
 if (typeof document !== 'undefined') {
   var $ = function (id) { return document.getElementById(id); };
@@ -179,6 +205,7 @@ if (typeof document !== 'undefined') {
       if ($('sort').value === 'difficulty') renderGrid();
       renderHard();
       renderComparison();
+      if ($('stats-dropdown').open) renderChart();
     });
     wrapper.append(caption, input);
     return wrapper;
@@ -242,6 +269,48 @@ if (typeof document !== 'undefined') {
     $('empty').hidden = games.length > 0;
     $('more').hidden = visible.length >= games.length;
     $('more').textContent = 'Weitere ' + Math.min(12, games.length - visible.length) + ' Spiele anzeigen';
+  }
+
+  function renderChart() {
+    var mode = $('chart-mode').value;
+    var groups = chartGroups(GAMES, mode, ratings);
+    var bars = $('chart-bars');
+    var list = $('chart-games');
+    bars.replaceChildren();
+    list.replaceChildren();
+    $('chart-note').textContent = mode === 'hours'
+      ? 'Spielstunden der Platin-Spiele. Wähle einen Balken für die Spiele dieser Gruppe.'
+      : 'Anzahl der Platin-Spiele. Wähle einen Balken für die Spiele dieser Gruppe.';
+    var max = Math.max.apply(null, groups.map(function (group) { return group.value; })) || 1;
+    var selected = null;
+    groups.forEach(function (group) {
+      var button = node('button', 'chart-bar');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      var track = node('span', 'chart-track');
+      var fill = node('span', 'chart-fill');
+      fill.style.width = group.value / max * 100 + '%';
+      track.append(fill);
+      button.append(node('span', 'chart-label', group.label), track,
+        node('strong', '', format(group.value) + (mode === 'hours' ? ' Std.' : '')));
+      button.addEventListener('click', function () {
+        var repeat = selected === button;
+        bars.querySelectorAll('button').forEach(function (item) { item.setAttribute('aria-pressed', 'false'); });
+        list.replaceChildren();
+        selected = repeat ? null : button;
+        if (repeat) return;
+        button.setAttribute('aria-pressed', 'true');
+        list.append(node('h3', '', group.label));
+        var games = node('div', 'chart-game-list');
+        group.games.forEach(function (game) {
+          var link = detailButton(game, 'action');
+          link.textContent = game.name;
+          games.append(link);
+        });
+        list.append(games);
+      });
+      bars.append(button);
+    });
   }
 
   function renderComparison() {
@@ -394,6 +463,11 @@ if (typeof document !== 'undefined') {
   });
   addEventListener('scroll', function () { $('top').hidden = scrollY < 700; }, { passive: true });
   $('top').addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('stats-link').addEventListener('click', function () { $('stats-dropdown').open = true; });
+  $('stats-dropdown').addEventListener('toggle', function () {
+    if ($('stats-dropdown').open) renderChart();
+  });
+  $('chart-mode').addEventListener('change', renderChart);
   renderOverview();
   setupComparison();
   renderGrid();
