@@ -165,7 +165,7 @@ ol.top li,.pod{cursor:pointer}ol.top li:active,.pod:active{transform:scale(.985)
  footer{padding:0 1rem 2rem;font-size:.82rem}
 }
 
-.det-toggle{display:none}
+.det-toggle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .det-overlay{display:none;position:fixed;inset:0;z-index:40;align-items:center;justify-content:center;padding:1rem}
 .det-toggle:checked~.det-overlay{display:flex}
 .det-backdrop{position:absolute;inset:0;background:#04060fb8;backdrop-filter:blur(4px);cursor:pointer}
@@ -928,4 +928,10 @@ topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 document.getElementById('stand').textContent='Stand: '+new Date().toLocaleDateString('de-DE')+'.';
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.hidden=true});
 
+
+document.addEventListener('click',e=>{
+ const l=e.target.closest('label[for^="det-"]');if(!l)return;
+ const box=document.getElementById(l.getAttribute('for'));if(!box)return;
+ e.preventDefault();box.checked=!box.checked;
+});
 </script></body></html>
