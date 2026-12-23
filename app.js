@@ -66,7 +66,7 @@ if (typeof module !== 'undefined') module.exports = { average: average, selectGa
 
 if (typeof document !== 'undefined') {
   var $ = function (id) { return document.getElementById(id); };
-  var format = function (number) { return number.toLocaleString('de-DE', { maximumFractionDigits: 1 }); };
+  var format = function (number) { return number.toLocaleString(window.siteLocale || 'de-DE', { maximumFractionDigits: 1 }); };
   var key = 'marcel-platin-v1';
   var favoriteKey = 'marcel-platin-favorites-v1';
   var favorites = new Set();
@@ -468,6 +468,14 @@ if (typeof document !== 'undefined') {
     if ($('stats-dropdown').open) renderChart();
   });
   $('chart-mode').addEventListener('change', renderChart);
+  document.addEventListener('site-language-change', function () {
+    ['stats', 'podium', 'ranking', 'rare', 'hard', 'distribution', 'years'].forEach(function (id) { $(id).replaceChildren(); });
+    renderOverview();
+    renderGrid();
+    renderComparison();
+    if ($('stats-dropdown').open) renderChart();
+    updatePersonal();
+  });
   renderOverview();
   setupComparison();
   renderGrid();

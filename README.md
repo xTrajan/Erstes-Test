@@ -36,3 +36,7 @@ Das Minecraft-Motiv stammt aus dem [offiziellen Key-Art-Update](https://www.mine
 ## Interaktive Statistiken
 
 Das aufklappbare Statistik-Menü zeigt Genres, Platin-Jahre, Spielstunden und Schwierigkeit. Ein Klick auf einen Balken öffnet die zugehörigen Spiele. Die Diagramme werden erst beim Öffnen erstellt.
+
+## Sprachen
+
+Oben rechts lässt sich zwischen Deutsch, Englisch und Dari wechseln. Die Auswahl wird lokal gespeichert. Dari verwendet die Leserichtung von rechts nach links. Übersetzungen und Spielbeschreibungen liegen in `i18n.js`.
